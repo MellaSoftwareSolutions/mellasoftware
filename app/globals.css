@@ -2,6 +2,65 @@
 @import 'tw-animate-css';
 
 :root {
+  color-scheme: light;
+  --bg: #EEF2F6;
+  --surface: #FFFFFF;
+  --elevated: #E2E8F0;
+  --primary-blue: #2563FF;
+  --bright-blue: #1D52DF;
+  --deep-blue: #0F2D8D;
+  --text-primary: #0B0F19;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-blue: rgba(37, 99, 255, 0.28);
+  
+  --nav-bg: rgba(238, 242, 246, 0.88);
+  --nav-text: #0B0F19;
+  --pill-bg: #0B0F19;
+  --pill-text: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --console-bg: linear-gradient(145deg, #FFFFFF, #E2E8F0);
+  --console-inner: #FFFFFF;
+  --case-bg: linear-gradient(145deg, #2563FF, #1D52DF);
+  --case-inner: #FFFFFF;
+  --glow-hero-opacity: 0.15;
+  --glow-climax-opacity: 0.2;
+  
+  --font-sans: var(--font-sora), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: var(--font-serif), Georgia, 'Times New Roman', serif;
+}
+
+/* Light Theme Variables */
+[data-theme="light"], .light {
+  color-scheme: light;
+  --bg: #EEF2F6;
+  --surface: #FFFFFF;
+  --elevated: #E2E8F0;
+  --primary-blue: #2563FF;
+  --bright-blue: #1D52DF;
+  --deep-blue: #0F2D8D;
+  --text-primary: #0B0F19;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-blue: rgba(37, 99, 255, 0.28);
+  
+  --nav-bg: rgba(238, 242, 246, 0.88);
+  --nav-text: #0B0F19;
+  --pill-bg: #0B0F19;
+  --pill-text: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --console-bg: linear-gradient(145deg, #FFFFFF, #E2E8F0);
+  --console-inner: #FFFFFF;
+  --case-bg: linear-gradient(145deg, #2563FF, #1D52DF);
+  --case-inner: #FFFFFF;
+  --glow-hero-opacity: 0.15;
+  --glow-climax-opacity: 0.2;
+}
+
+/* Dark Theme Variables */
+[data-theme="dark"], .dark {
   color-scheme: dark;
   --bg: #080A0D;
   --surface: #101318;
@@ -26,37 +85,6 @@
   --case-inner: #080A0D;
   --glow-hero-opacity: 0.25;
   --glow-climax-opacity: 0.32;
-  
-  --font-sans: var(--font-sora), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: var(--font-serif), Georgia, 'Times New Roman', serif;
-}
-
-/* Light Theme Variables */
-[data-theme="light"], .light {
-  color-scheme: light;
-  --bg: #F5F7FB;
-  --surface: #FFFFFF;
-  --elevated: #EBF0F7;
-  --primary-blue: #2563FF;
-  --bright-blue: #1D52DF;
-  --deep-blue: #0F2D8D;
-  --text-primary: #090D15;
-  --text-secondary: #475467;
-  --text-muted: #667085;
-  --border-subtle: rgba(0, 0, 0, 0.09);
-  --border-blue: rgba(37, 99, 255, 0.35);
-  
-  --nav-bg: rgba(245, 247, 251, 0.88);
-  --nav-text: #090D15;
-  --pill-bg: #090D15;
-  --pill-text: #FFFFFF;
-  --card-bg: #FFFFFF;
-  --console-bg: linear-gradient(145deg, #FFFFFF, #EBF0F7);
-  --console-inner: #FFFFFF;
-  --case-bg: linear-gradient(145deg, #2563FF, #1D52DF);
-  --case-inner: #FFFFFF;
-  --glow-hero-opacity: 0.15;
-  --glow-climax-opacity: 0.2;
 }
 
 * {
@@ -73,13 +101,13 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.2);
   border-radius: 999px;
   border: 2px solid var(--bg);
 }
 
-[data-theme="light"] ::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.2);
+[data-theme="dark"] ::-webkit-scrollbar-thumb, .dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -106,25 +134,27 @@ body {
 }
 
 /* Typography Helpers */
-h1, h2, h3, h4, h5, h6 {
-  color: var(--text-primary);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  overflow-wrap: break-word;
-  word-break: break-word;
-}
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
 
-h1 em, h2 em, h3 em, .statement-copy em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--bright-blue);
-  padding-right: 0.12em;
-}
+  h1 em, h2 em, h3 em, .statement-copy em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: inherit;
+    padding-right: 0.12em;
+  }
 
-p {
-  color: var(--text-secondary);
-  line-height: 1.7;
+  p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
 }
 
 /* Eyebrow / Uppercase Metadata Labels */
@@ -521,22 +551,22 @@ p {
 /* What We Solve: Atmospheric Architectural Pattern Background */
 .solve-section-bg {
   position: relative;
-  background-color: var(--surface);
-  background-image: 
-    radial-gradient(circle at 50% 0%, rgba(37, 99, 255, 0.16) 0%, transparent 55%),
-    radial-gradient(circle at 10% 40%, rgba(18, 55, 166, 0.18) 0%, transparent 45%),
-    radial-gradient(circle at 90% 75%, rgba(37, 99, 255, 0.12) 0%, transparent 50%),
-    linear-gradient(180deg, var(--surface) 0%, var(--bg) 50%, var(--surface) 100%);
-  overflow: hidden;
-}
-
-[data-theme="light"] .solve-section-bg, .light .solve-section-bg {
   background-color: #F8FAFD;
   background-image: 
     radial-gradient(circle at 50% 0%, rgba(37, 99, 255, 0.10) 0%, transparent 55%),
     radial-gradient(circle at 10% 40%, rgba(37, 99, 255, 0.08) 0%, transparent 45%),
     radial-gradient(circle at 90% 75%, rgba(37, 99, 255, 0.07) 0%, transparent 50%),
     linear-gradient(180deg, #F0F4FA 0%, #FFFFFF 50%, #F0F4FA 100%);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .solve-section-bg, .dark .solve-section-bg {
+  background-color: var(--surface);
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(37, 99, 255, 0.16) 0%, transparent 55%),
+    radial-gradient(circle at 10% 40%, rgba(18, 55, 166, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 90% 75%, rgba(37, 99, 255, 0.12) 0%, transparent 50%),
+    linear-gradient(180deg, var(--surface) 0%, var(--bg) 50%, var(--surface) 100%);
 }
 
 .solve-pattern-grid {
@@ -544,19 +574,19 @@ p {
   inset: 0;
   pointer-events: none;
   background-image: 
-    radial-gradient(circle at 1px 1px, rgba(37, 99, 255, 0.32) 1.5px, transparent 0),
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    radial-gradient(circle at 1px 1px, rgba(37, 99, 255, 0.35) 1.5px, transparent 0),
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
   background-size: 40px 40px, 40px 40px, 40px 40px;
   mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 35%, transparent 95%);
   -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 35%, transparent 95%);
 }
 
-[data-theme="light"] .solve-pattern-grid, .light .solve-pattern-grid {
+[data-theme="dark"] .solve-pattern-grid, .dark .solve-pattern-grid {
   background-image: 
-    radial-gradient(circle at 1px 1px, rgba(37, 99, 255, 0.35) 1.5px, transparent 0),
-    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    radial-gradient(circle at 1px 1px, rgba(37, 99, 255, 0.32) 1.5px, transparent 0),
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
 
 /* Loading Screen Smooth Opacity Animation */
@@ -572,4 +602,186 @@ p {
 .animate-opacity-pulse {
   animation: smooth-opacity-breath 1.6s ease-in-out infinite;
 }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* ==========================================================================
+   Moving Pattern Animations for Project Detail Hero Sections
+   ========================================================================== */
+
+@keyframes movingPatternFlow {
+  0% {
+    background-position: 0px 0px, 0px 0px, 0px 0px;
+  }
+  100% {
+    background-position: 80px 80px, 80px 80px, 80px 80px;
+  }
+}
+
+@keyframes movingPatternSlowRotate {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Moving Pattern Background: Urban Crowd Logistics (Egre Menged) */
+.moving-pattern-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: 
+    radial-gradient(circle at 1.5px 1.5px, rgba(37, 99, 255, 0.35) 1.5px, transparent 0),
+    linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 40px 40px;
+  animation: movingPatternFlow 22s linear infinite;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, #000 30%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, #000 30%, transparent 95%);
+  z-index: 0;
+}
+
+[data-theme="dark"] .moving-pattern-bg, .dark .moving-pattern-bg {
+  background-image: 
+    radial-gradient(circle at 1.5px 1.5px, rgba(37, 99, 255, 0.45) 1.5px, transparent 0),
+    linear-gradient(to right, rgba(37, 99, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 255, 0.1) 1px, transparent 1px);
+}
+
+/* Moving Pattern Background: Industrial Metallurgy ERP (SOMS) */
+.moving-pattern-industrial {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: 
+    radial-gradient(circle at 2px 2px, rgba(37, 99, 255, 0.4) 1.8px, transparent 0),
+    linear-gradient(to right, rgba(0, 0, 0, 0.06) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1.5px, transparent 1.5px);
+  background-size: 48px 48px, 48px 48px, 48px 48px;
+  animation: movingPatternFlow 25s linear infinite;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, #000 30%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, #000 30%, transparent 95%);
+  z-index: 0;
+}
+
+[data-theme="dark"] .moving-pattern-industrial, .dark .moving-pattern-industrial {
+  background-image: 
+    radial-gradient(circle at 2px 2px, rgba(37, 99, 255, 0.5) 1.8px, transparent 0),
+    linear-gradient(to right, rgba(37, 99, 255, 0.12) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(37, 99, 255, 0.12) 1.5px, transparent 1.5px);
+}
+
+.moving-radar-rings {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: 900px;
+  height: 900px;
+  pointer-events: none;
+  opacity: 0.18;
+  animation: movingPatternSlowRotate 60s linear infinite;
+  z-index: 0;
+}
+
+/* ==========================================================================
+   Elevated Card & Section Styling for Project Detail Showcases
+   ========================================================================== */
+
+.section-ambient-glow {
+  position: relative;
+  background-color: #F8FAFD;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(37, 99, 255, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 85% 85%, rgba(37, 99, 255, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 15% 90%, rgba(37, 99, 255, 0.05) 0%, transparent 50%);
+}
+
+[data-theme="dark"] .section-ambient-glow, .dark .section-ambient-glow {
+  background-color: var(--bg);
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(37, 99, 255, 0.14) 0%, transparent 60%),
+    radial-gradient(circle at 85% 85%, rgba(18, 55, 166, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 15% 90%, rgba(37, 99, 255, 0.08) 0%, transparent 50%);
+}
+
+.project-card-glow {
+  position: relative;
+  background: linear-gradient(145deg, #FFFFFF 0%, #F4F7FC 100%);
+  border: 1px solid rgba(37, 99, 255, 0.15);
+  border-radius: 28px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.project-card-glow:hover {
+  border-color: rgba(37, 99, 255, 0.35);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px -10px rgba(37, 99, 255, 0.12);
+}
+
+[data-theme="dark"] .project-card-glow, .dark .project-card-glow {
+  background: linear-gradient(145deg, rgba(14, 22, 40, 0.88) 0%, rgba(9, 14, 26, 0.96) 100%);
+  border-color: rgba(37, 99, 255, 0.18);
+  box-shadow: 0 16px 40px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+[data-theme="dark"] .project-card-glow:hover, .dark .project-card-glow:hover {
+  border-color: rgba(37, 99, 255, 0.45);
+  box-shadow: 0 20px 50px -10px rgba(37, 99, 255, 0.16), inset 0 1px 0 rgba(37, 99, 255, 0.25);
+}
+
+.project-card-inner {
+  background: rgba(240, 244, 250, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 18px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+[data-theme="dark"] .project-card-inner, .dark .project-card-inner {
+  background: rgba(8, 13, 24, 0.72);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Continuous Right-to-Left Infinite Marquee */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left:hover {
+  animation-play-state: paused;
+}
+
+
+
 

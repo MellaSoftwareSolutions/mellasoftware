@@ -14,6 +14,8 @@
 
 ## Core Products & Ventures
 - **AdVouch** (https://advouch.com): An in-house live advertising marketplace with verified identity authentication, campaign escrow payments, and automated payout settlements.
+- **Egre Menged** (https://mellasoftware.org/projects/egre-menged): Crowd-powered delivery platform making moving items affordable by connecting senders with individuals already traveling in the same direction, secured by National Fayda ID verification and double-handshake QR escrow.
+- **Steel Operations Management System (SOMS)** (https://mellasoftware.org/projects/steel-operations-management-system): Centralized industrial ERP managing the entire manufacturing process from raw material procurement to finished product delivery and financial management across 8 integrated modules.
 - **Mizan Net**: AI-powered legal intelligence and statutory research advisor built specifically for Ethiopian legal precedents and statutory analysis.
 - **School Management System**: Integrated educational ERP platform automating student records, grading analytics, and administrative operations.
 - **Clinic Management System**: Clinical healthcare EHR platform managing patient electronic medical records, digital appointments, prescriptions, and billing.

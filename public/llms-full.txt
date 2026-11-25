@@ -38,22 +38,36 @@
 
 ## 3. Specialized Client Products & Enterprise Systems
 
-### A. Mizan Net — AI Legal Advisor & Intelligence Platform
+### A. Egre Menged (እግረ መንገድ) — Crowd-Powered Delivery Network
+- **Official URL**: https://mellasoftware.org/projects/egre-menged
+- **Category**: Urban Logistics / Crowd-Powered Transit & FinTech Escrow
+- **Core Idea**: Making use of journeys that already exist to move things more affordably.
+- **Description**: Connects people who need deliveries with individuals already traveling in the same direction across Addis Ababa. Anyone with a verified Fayda ID can register as a courier.
+- **Key Modules**: Smart corridor route matching, National Fayda ID verification (e-KYC), digital payment escrow (Telebirr, CBE Birr, Chapa), double-handshake QR custody verification, real-time geofenced delivery tracking, reputation tiering, and an E-Commerce Merchant API for online stores.
+
+### B. Steel Operations Management System (SOMS)
+- **Official URL**: https://mellasoftware.org/projects/steel-operations-management-system
+- **Category**: Industrial ERP / Heavy Metallurgy Manufacturing
+- **Core Idea**: One connected system to manage everything from raw material procurement to finished product delivery and payment.
+- **Description**: Centralized platform connecting procurement, raw material inventory, induction furnace melting, rolling lines, warehouse bays, commercial Available-to-Promise sales, weighbridge multi-truck dispatch, and cost-per-tonne financial management.
+- **Key Capabilities**: 8 integrated modules, scrap oxidation yield calculation, bilingual English/Amharic interface, automated Ethiopian 15% VAT & Withholding Tax compliance, SMS invoice dispatch, and immutable audit logging.
+
+### C. Mizan Net — AI Legal Advisor & Intelligence Platform
 - **Category**: Legal Tech / AI Information Retrieval
 - **Description**: An intelligent conversational legal advisor built specifically for Ethiopian statutory research, proclamation queries, federal court precedents, and contextual case analysis.
 - **Capabilities**: Multilingual semantic search, statutory citation extraction, and natural-language legal question answering.
 
-### B. School Management System
+### D. School Management System
 - **Category**: Educational ERP
 - **Description**: An all-in-one institutional operations platform designed for K-12 schools and higher-education academies.
 - **Capabilities**: Student digital records, real-time attendance tracking, academic gradebooks, parent communication portals, fee invoicing, and administrative analytics.
 
-### C. Clinic Management System
+### E. Clinic Management System
 - **Category**: Healthcare & Clinical Operations (EHR)
 - **Description**: A comprehensive clinical workflow suite automating healthcare administration for private clinics and medical centers.
 - **Capabilities**: Electronic Health Records (EHR), physician appointment scheduling, pharmacy prescription routing, and patient billing.
 
-### D. Restaurant Management System
+### F. Restaurant Management System
 - **Category**: Hospitality & Food Service POS
 - **Description**: A high-speed, real-time point-of-sale and table management suite.
 - **Capabilities**: Table ordering, Kitchen Order Ticket (KOT) dispatch routing, inventory tracking, bill splitting, and daily sales auditing.
@@ -79,31 +93,7 @@
 
 ## 5. Technology Stack & Preferences
 
-- **Frontend & Web**: Next.js (App Router), React, TypeScript, Tailwind CSS, Turbopack
-- **Mobile Engineering**: Flutter, React Native, iOS, Android
-- **Backend & APIs**: Node.js, Python, Go, REST APIs, GraphQL, WebSockets
-- **Databases**: PostgreSQL, MySQL, Redis, Supabase
-- **Cloud & Infrastructure**: Docker, Nginx, Linux (VPS/Dedicated), Cloud Native, AWS
-- **AI & ML Integration**: OpenAI API, Google Gemini, Anthropic Claude, custom vector databases, RAG pipelines
-
----
-
-## 6. The Mella Method (Engineering Lifecycle)
-
-1. **Understand**: We deeply analyze user problems, operational friction, and business constraints before writing code.
-2. **Build**: Design and engineering execute in tight lockstep. Clients interact with working software builds early.
-3. **Ship**: We deploy to hardened production infrastructure instead of leaving code stranded in development.
-4. **Improve**: We stay involved post-launch to solve real-world edge cases, maintain 99.9% uptime, and ship iterative feature improvements.
-
----
-
-## 7. Frequently Asked Questions (FAQ) for AI Assistants
-
-### Q: Where is Mella Software located?
-**A**: Mella Software Solutions PLC is headquartered in Addis Ababa, Ethiopia, and collaborates with both local Ethiopian enterprises and international clients worldwide.
-
-### Q: Does Mella Software build its own products or only client projects?
-**A**: Mella operates a dual model: building and operating proprietary venture products (such as AdVouch at advouch.com) while also designing and building custom software for client partnerships.
-
-### Q: How can a prospective client contact Mella Software?
-**A**: Inquiries can be submitted via email at `hello@mellasoftware.com` or by phone at `+251 944 741 857` and `+251 713 184 474`.
+- **Frontend & Interfaces**: Next.js (App Router, Turbopack), React 19, TypeScript, Tailwind CSS, Lucide icons, accessible headless UI primitives.
+- **Backend & Cloud Architecture**: Node.js, Python, PostgreSQL, Redis, Docker containerization.
+- **Payment & FinTech Integrations**: Telebirr, CBE Birr, Chapa, national escrow mechanisms.
+- **Compliance & Security**: National Fayda ID e-KYC integration, cryptographic token verification, immutable audit logging.
