@@ -116,31 +116,43 @@ export default function Page() {
   const industries = [
     {
       name: 'Manufacturing & Industry',
+      slug: '/industries/manufacturing',
       sub: 'Production scheduling, material yields, weighbridge tracking',
       image: '/images/industry-manufacturing.jpg',
     },
     {
       name: 'Healthcare',
+      slug: '/industries/healthcare',
       sub: 'Electronic health records, patient queues, clinic billing',
       image: '/images/industry-healthcare.jpg',
     },
     {
-      name: 'Education',
-      sub: 'Student registries, grading transcripts, fee collection',
-      image: '/images/industry-education.jpg',
-    },
-    {
       name: 'Retail & Distribution',
+      slug: '/industries/retail-distribution',
       sub: 'Multi-store inventory, order routing, point of sale',
       image: '/images/industry-retail.jpg',
     },
     {
+      name: 'Logistics & 3PL',
+      slug: '/industries/logistics',
+      sub: 'Bin aisle storage, 3PL cargo handling, fleet waybills',
+      image: '/images/projects/warehouse-logistics.jpg',
+    },
+    {
       name: 'Hospitality',
+      slug: '/industries/hospitality',
       sub: 'Table management, kitchen order tickets, split billing',
       image: '/images/industry-hospitality.jpg',
     },
     {
+      name: 'Education',
+      slug: '/industries/education',
+      sub: 'Student registries, grading transcripts, fee collection',
+      image: '/images/industry-education.jpg',
+    },
+    {
       name: 'Professional Services',
+      slug: '/industries/professional-services',
       sub: 'Client billing, contract milestones, workflow automation',
       image: '/images/industry-professional.jpg',
     },
@@ -397,19 +409,13 @@ export default function Page() {
             onMouseEnter={() => setActiveDropdown('industries')}
             onMouseLeave={() => setActiveDropdown(null)}
           >
-            <a
-              href="#industries"
-              onClick={(e) => {
-                if ('ontouchstart' in window) {
-                  e.preventDefault()
-                  setActiveDropdown(activeDropdown === 'industries' ? null : 'industries')
-                }
-              }}
+            <Link
+              href="/industries"
               className="nav-link inline-flex items-center gap-1.5 py-1 text-sm font-medium transition-colors hover:text-[var(--text-primary)]"
             >
               <span>Industries</span>
               <ChevronDown className={`w-3.5 h-3.5 text-[var(--text-muted)] transition-transform duration-200 group-hover:rotate-180 group-hover:text-[var(--bright-blue)] ${activeDropdown === 'industries' ? 'rotate-180 text-[var(--bright-blue)]' : ''}`} />
-            </a>
+            </Link>
 
             {/* Industries Dropdown Menu */}
             <div
@@ -421,52 +427,66 @@ export default function Page() {
             >
               <div className="w-72 rounded-2xl bg-[var(--surface)]/95 backdrop-blur-2xl border border-[var(--border-subtle)] p-2 shadow-[0_20px_50px_rgba(0,0,0,0.22)]">
                 <div className="space-y-0.5">
-                  <a
-                    href="#industries"
+                  <Link
+                    href="/industries/manufacturing"
                     onClick={() => setActiveDropdown(null)}
                     className="block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--elevated)] hover:text-[var(--bright-blue)] transition-colors"
                   >
                     Manufacturing
-                  </a>
-                  <a
-                    href="#industries"
+                  </Link>
+                  <Link
+                    href="/industries/healthcare"
                     onClick={() => setActiveDropdown(null)}
                     className="block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--elevated)] hover:text-[var(--bright-blue)] transition-colors"
                   >
                     Healthcare
-                  </a>
-                  <a
-                    href="#industries"
+                  </Link>
+                  <Link
+                    href="/industries/retail-distribution"
                     onClick={() => setActiveDropdown(null)}
                     className="block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--elevated)] hover:text-[var(--bright-blue)] transition-colors"
                   >
                     Retail &amp; Distribution
-                  </a>
-                  <a
-                    href="#industries"
+                  </Link>
+                  <Link
+                    href="/industries/logistics"
                     onClick={() => setActiveDropdown(null)}
                     className="block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--elevated)] hover:text-[var(--bright-blue)] transition-colors"
                   >
                     Logistics
-                  </a>
-                  <a
-                    href="#industries"
+                  </Link>
+                  <Link
+                    href="/industries/hospitality"
+                    onClick={() => setActiveDropdown(null)}
+                    className="block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--elevated)] hover:text-[var(--bright-blue)] transition-colors"
+                  >
+                    Hospitality
+                  </Link>
+                  <Link
+                    href="/industries/education"
+                    onClick={() => setActiveDropdown(null)}
+                    className="block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--elevated)] hover:text-[var(--bright-blue)] transition-colors"
+                  >
+                    Education
+                  </Link>
+                  <Link
+                    href="/industries/professional-services"
                     onClick={() => setActiveDropdown(null)}
                     className="block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--elevated)] hover:text-[var(--bright-blue)] transition-colors"
                   >
                     Professional Services
-                  </a>
+                  </Link>
                 </div>
 
                 <div className="mt-1.5 pt-1.5 border-t border-[var(--border-subtle)]">
-                  <a
-                    href="#industries"
+                  <Link
+                    href="/industries"
                     onClick={() => setActiveDropdown(null)}
                     className="flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-semibold text-[var(--bright-blue)] hover:bg-[var(--elevated)] transition-colors"
                   >
-                    <span>View all</span>
+                    <span>View all industries</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -569,49 +589,63 @@ export default function Page() {
             </button>
             {mobileExpanded === 'industries' && (
               <div className="pl-3 pt-2 space-y-2 text-sm text-[var(--text-secondary)]">
-                <a
-                  href="#industries"
+                <Link
+                  href="/industries/manufacturing"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block py-1.5 hover:text-[var(--bright-blue)] transition-colors"
                 >
                   Manufacturing
-                </a>
-                <a
-                  href="#industries"
+                </Link>
+                <Link
+                  href="/industries/healthcare"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block py-1.5 hover:text-[var(--bright-blue)] transition-colors"
                 >
                   Healthcare
-                </a>
-                <a
-                  href="#industries"
+                </Link>
+                <Link
+                  href="/industries/retail-distribution"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block py-1.5 hover:text-[var(--bright-blue)] transition-colors"
                 >
                   Retail &amp; Distribution
-                </a>
-                <a
-                  href="#industries"
+                </Link>
+                <Link
+                  href="/industries/logistics"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block py-1.5 hover:text-[var(--bright-blue)] transition-colors"
                 >
                   Logistics
-                </a>
-                <a
-                  href="#industries"
+                </Link>
+                <Link
+                  href="/industries/hospitality"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-1.5 hover:text-[var(--bright-blue)] transition-colors"
+                >
+                  Hospitality
+                </Link>
+                <Link
+                  href="/industries/education"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-1.5 hover:text-[var(--bright-blue)] transition-colors"
+                >
+                  Education
+                </Link>
+                <Link
+                  href="/industries/professional-services"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block py-1.5 hover:text-[var(--bright-blue)] transition-colors"
                 >
                   Professional Services
-                </a>
-                <a
-                  href="#industries"
+                </Link>
+                <Link
+                  href="/industries"
                   onClick={() => setMobileMenuOpen(false)}
                   className="inline-flex items-center gap-1 font-semibold text-[var(--bright-blue)] pt-1"
                 >
-                  <span>View all</span>
+                  <span>View all industries</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                </Link>
               </div>
             )}
           </div>
@@ -1015,9 +1049,10 @@ export default function Page() {
           {/* Photographic Vignette Tiles — High Contrast Pure White Typography */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {industries.map((ind, idx) => (
-              <div
+              <Link
                 key={idx}
-                className="relative h-64 sm:h-72 rounded-[28px] overflow-hidden group shadow-[0_4px_20px_rgba(0,0,0,0.12)] hover:shadow-[0_16px_36px_rgba(0,0,0,0.32)] border border-white/15 hover:border-white/35 transition-all duration-500 bg-[#080B11] flex flex-col justify-end p-6 sm:p-7"
+                href={ind.slug}
+                className="relative h-64 sm:h-72 rounded-[28px] overflow-hidden group shadow-[0_4px_20px_rgba(0,0,0,0.12)] hover:shadow-[0_16px_36px_rgba(0,0,0,0.32)] border border-white/15 hover:border-white/35 transition-all duration-500 bg-[#080B11] flex flex-col justify-end p-6 sm:p-7 block"
               >
                 {/* Photo Background with subtle zoom on hover */}
                 <img
@@ -1034,11 +1069,12 @@ export default function Page() {
                 <div className="relative z-10 space-y-1 overflow-hidden">
                   <div className="w-6 h-0.5 bg-[#2563FF] rounded-full group-hover:w-12 transition-all duration-300 mb-2" />
                   <h3
-                    className="text-lg sm:text-xl font-extrabold tracking-tight !text-white drop-shadow-md truncate whitespace-nowrap block"
+                    className="text-lg sm:text-xl font-extrabold tracking-tight !text-white drop-shadow-md truncate whitespace-nowrap flex items-center justify-between"
                     style={{ color: '#ffffff' }}
                     title={ind.name}
                   >
-                    {ind.name}
+                    <span>{ind.name}</span>
+                    <ArrowUpRight className="w-4 h-4 text-[var(--bright-blue)] opacity-0 group-hover:opacity-100 transition-opacity" />
                   </h3>
                   <p
                     className="text-xs sm:text-sm !text-white/90 font-normal leading-normal drop-shadow-sm truncate whitespace-nowrap block"
@@ -1048,8 +1084,19 @@ export default function Page() {
                     {ind.sub}
                   </p>
                 </div>
-              </div>
+              </Link>
             ))}
+          </div>
+
+          {/* View Full Industries Directory Button */}
+          <div className="pt-4 text-center">
+            <Link
+              href="/industries"
+              className="btn-pill btn-secondary inline-flex items-center gap-2 text-sm px-8 py-3.5 hover:border-[var(--border-blue)] transition-all"
+            >
+              <span>Explore Full Industries Directory (7 Sectors)</span>
+              <ArrowRight className="w-4 h-4 text-[var(--bright-blue)]" />
+            </Link>
           </div>
 
           <div className="text-center text-xs sm:text-sm font-mono text-[var(--text-muted)]">
@@ -1762,7 +1809,7 @@ export default function Page() {
                 <Link href="/services/custom-software-development" className="hover:text-[var(--bright-blue)] transition-colors">Custom Software Development</Link>
                 <Link href="/services/system-integration-automation" className="hover:text-[var(--bright-blue)] transition-colors">System Integration &amp; Automation</Link>
                 <a href="#work" className="hover:text-[var(--text-primary)] transition-colors">Selected Work</a>
-                <a href="#industries" className="hover:text-[var(--text-primary)] transition-colors">Industries</a>
+                <Link href="/industries" className="hover:text-[var(--text-primary)] transition-colors">Industries</Link>
                 <a href="#how-we-work" className="hover:text-[var(--text-primary)] transition-colors">How we work</a>
                 <a href="#why-mella" className="hover:text-[var(--text-primary)] transition-colors">Why Mella</a>
               </nav>
