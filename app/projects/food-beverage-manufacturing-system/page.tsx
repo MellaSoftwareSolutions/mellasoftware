@@ -59,19 +59,22 @@ export default function FoodBeverageManufacturingCaseStudyPage() {
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] font-sans">
       {/* ── Sticky Island Header ── */}
-      <header className="site-header">
-        <Link href="/" className="brand-logo">
-          <img src="/blue icon.svg" alt="Mella Emblem" className="brand-icon" />
-          <span>Mella<span className="text-[#2563FF]">.</span></span>
-        </Link>
-
-        <nav className="nav-links" aria-label="Page Navigation">
+            <header className="site-header">
+        <div className="flex items-center gap-2.5 sm:gap-4">
+          <Link href="/" className="brand-logo">
+            <img src="/blue icon.svg" alt="Mella Emblem" className="brand-icon" />
+            <span>Mella<span className="text-[#2563FF]">.</span></span>
+          </Link>
           <Link
             href="/projects"
-            className="nav-link inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[rgba(37,99,255,0.08)] border border-[var(--border-blue)] text-[var(--bright-blue)] font-bold text-xs sm:text-sm"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 rounded-full bg-[rgba(37,99,255,0.08)] hover:bg-[rgba(37,99,255,0.16)] border border-[var(--border-blue)] text-[var(--bright-blue)] font-bold text-xs sm:text-sm transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" /> All Projects
+            <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <span>All Projects</span>
           </Link>
+        </div>
+
+        <nav className="nav-links" aria-label="Page Navigation">
           <a href="#challenge" className="nav-link">The Challenge</a>
           <a href="#how-it-works" className="nav-link">How It Works</a>
           <a href="#modules" className="nav-link">Architecture</a>

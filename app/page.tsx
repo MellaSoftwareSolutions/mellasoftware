@@ -327,8 +327,8 @@ export default function Page() {
             onMouseEnter={() => setActiveDropdown('solutions')}
             onMouseLeave={() => setActiveDropdown(null)}
           >
-            <a
-              href="#services"
+            <Link
+              href="/services"
               onClick={(e) => {
                 if ('ontouchstart' in window) {
                   e.preventDefault()
@@ -339,7 +339,7 @@ export default function Page() {
             >
               <span>Services</span>
               <ChevronDown className={`w-3.5 h-3.5 text-[var(--text-muted)] transition-transform duration-200 group-hover:rotate-180 group-hover:text-[var(--bright-blue)] ${activeDropdown === 'solutions' ? 'rotate-180 text-[var(--bright-blue)]' : ''}`} />
-            </a>
+            </Link>
 
             {/* Solutions Dropdown Menu */}
             <div
@@ -389,7 +389,7 @@ export default function Page() {
           </div>
 
           {/* Work */}
-          <a href="#work" className="nav-link">Work</a>
+          <Link href="/projects" className="nav-link">Work</Link>
 
           {/* Industries Dropdown */}
           <div
@@ -548,13 +548,13 @@ export default function Page() {
 
           {/* Mobile Work */}
           <div className="border-b border-[var(--border-subtle)] pb-3">
-            <a
-              href="#work"
+            <Link
+              href="/projects"
               onClick={() => setMobileMenuOpen(false)}
               className="block py-2 text-base font-semibold text-[var(--text-primary)] hover:text-[var(--bright-blue)] transition-colors"
             >
               Work
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Industries Accordion */}
@@ -982,6 +982,17 @@ export default function Page() {
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
             </div>
+
+            {/* View All Services Button */}
+            <div className="pt-8 text-center">
+              <Link
+                href="/services"
+                className="btn-pill btn-secondary inline-flex items-center gap-2 text-sm px-8 py-3.5 hover:border-[var(--border-blue)] transition-all"
+              >
+                <span>Explore All Services &amp; Capabilities</span>
+                <ArrowRight className="w-4 h-4 text-[var(--bright-blue)]" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -1059,9 +1070,18 @@ export default function Page() {
                 Real products for real <em className="italic font-normal text-[var(--bright-blue)]">businesses</em>.
               </h2>
             </div>
-            <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-sm">
-              Recent custom software platforms engineered for actual everyday operations.
-            </p>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-sm">
+                Recent custom software platforms engineered for actual everyday operations.
+              </p>
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[var(--border-blue)] text-xs font-mono font-bold text-[var(--bright-blue)] bg-[rgba(37,99,255,0.06)] hover:bg-[rgba(37,99,255,0.14)] transition-all hover:scale-105 shrink-0"
+              >
+                <span>View all 12 projects</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
           <div className="space-y-8">
@@ -1280,6 +1300,17 @@ export default function Page() {
                 <div className="pt-2 text-xs font-semibold text-[var(--bright-blue)] flex items-center gap-1">
                   Explore Case Study <ArrowUpRight className="w-3.5 h-3.5" />
                 </div>
+              </Link>
+            </div>
+
+            {/* View Full Projects Directory Button */}
+            <div className="pt-8 text-center">
+              <Link
+                href="/projects"
+                className="btn-pill btn-secondary inline-flex items-center gap-2 text-sm px-8 py-3.5 hover:border-[var(--border-blue)] transition-all"
+              >
+                <span>Explore Full Projects Directory (12 Case Studies)</span>
+                <ArrowRight className="w-4 h-4 text-[var(--bright-blue)]" />
               </Link>
             </div>
           </div>

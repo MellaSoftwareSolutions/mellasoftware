@@ -342,7 +342,7 @@ export default function CustomSoftwareDevelopmentPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] transition-colors duration-300 relative selection:bg-[#2563FF] selection:text-white">
+    <main id="top" className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] transition-colors duration-300 relative selection:bg-[#2563FF] selection:text-white">
       {/* ════════════════════════════════════════════════════════════════════
           TOP STICKY ISLAND HEADER NAVIGATION
           ════════════════════════════════════════════════════════════════════ */}
@@ -357,7 +357,7 @@ export default function CustomSoftwareDevelopmentPage() {
 
         {/* Desktop Primary Navigation */}
         <nav className="nav-links" aria-label="Primary Navigation">
-          {/* Solutions Dropdown */}
+          {/* Services Dropdown */}
           <div
             className="relative group py-2"
             onMouseEnter={() => setActiveDropdown('solutions')}
@@ -368,10 +368,9 @@ export default function CustomSoftwareDevelopmentPage() {
               className="nav-link inline-flex items-center gap-1.5 px-3.5 py-1 text-xs sm:text-sm font-bold bg-[rgba(37,99,255,0.12)] border border-[var(--border-blue)] text-[var(--bright-blue)] rounded-full shadow-xs transition-colors"
             >
               <span>Services</span>
-              <ChevronDown className="w-3.5 h-3.5 text-[var(--bright-blue)] transition-transform duration-200 group-hover:rotate-180" />
+              <ChevronDown className={`w-3.5 h-3.5 text-[var(--bright-blue)] transition-transform duration-200 group-hover:rotate-180 ${activeDropdown === 'solutions' ? 'rotate-180' : ''}`} />
             </Link>
 
-            {/* Dropdown Menu */}
             <div
               className={`absolute top-full left-0 pt-2 transition-all duration-200 z-50 ${
                 activeDropdown === 'solutions'
@@ -383,26 +382,30 @@ export default function CustomSoftwareDevelopmentPage() {
                 <div className="space-y-0.5">
                   <Link
                     href="/services/business-management-systems"
+                    onClick={() => setActiveDropdown(null)}
                     className="block px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--elevated)] hover:text-[var(--bright-blue)] transition-colors"
                   >
                     Business Management Systems
                   </Link>
                   <Link
                     href="/services/custom-software-development"
+                    onClick={() => setActiveDropdown(null)}
                     className="block px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-[var(--elevated)] text-[var(--bright-blue)] transition-colors font-semibold"
                   >
-                    Custom Software
+                    Custom Software Development
                   </Link>
                   <Link
                     href="/services/system-integration-automation"
+                    onClick={() => setActiveDropdown(null)}
                     className="block px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--elevated)] hover:text-[var(--bright-blue)] transition-colors"
                   >
-                    System Integration
+                    System Integration &amp; Automation
                   </Link>
                 </div>
                 <div className="mt-1.5 pt-1.5 border-t border-[var(--border-subtle)]">
                   <Link
                     href="/services"
+                    onClick={() => setActiveDropdown(null)}
                     className="flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-semibold text-[var(--bright-blue)] hover:bg-[var(--elevated)] transition-colors"
                   >
                     <span>View all services</span>
@@ -414,11 +417,83 @@ export default function CustomSoftwareDevelopmentPage() {
           </div>
 
           <Link href="/projects" className="nav-link">Work</Link>
-          <a href="#capabilities" className="nav-link">Capabilities</a>
-          <a href="#user-centered" className="nav-link">User Centered</a>
-          <a href="#process" className="nav-link">Process</a>
-          <a href="#featured-projects" className="nav-link">Featured Work</a>
-          <a href="#faq" className="nav-link">FAQ</a>
+
+          {/* Industries Dropdown */}
+          <div
+            className="relative group py-2"
+            onMouseEnter={() => setActiveDropdown('industries')}
+            onMouseLeave={() => setActiveDropdown(null)}
+          >
+            <a
+              href="/#industries"
+              className="nav-link inline-flex items-center gap-1.5 py-1 text-sm font-medium transition-colors hover:text-[var(--text-primary)]"
+            >
+              <span>Industries</span>
+              <ChevronDown className={`w-3.5 h-3.5 text-[var(--text-muted)] transition-transform duration-200 group-hover:rotate-180 group-hover:text-[var(--bright-blue)] ${activeDropdown === 'industries' ? 'rotate-180 text-[var(--bright-blue)]' : ''}`} />
+            </a>
+
+            <div
+              className={`absolute top-full left-0 pt-2 transition-all duration-200 z-50 ${
+                activeDropdown === 'industries'
+                  ? 'opacity-100 translate-y-0 pointer-events-auto'
+                  : 'opacity-0 -translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto'
+              }`}
+            >
+              <div className="w-72 rounded-2xl bg-[var(--surface)]/95 backdrop-blur-2xl border border-[var(--border-subtle)] p-2 shadow-[0_20px_50px_rgba(0,0,0,0.22)]">
+                <div className="space-y-0.5">
+                  <a
+                    href="/#industries"
+                    onClick={() => setActiveDropdown(null)}
+                    className="block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--elevated)] hover:text-[var(--bright-blue)] transition-colors"
+                  >
+                    Manufacturing
+                  </a>
+                  <a
+                    href="/#industries"
+                    onClick={() => setActiveDropdown(null)}
+                    className="block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--elevated)] hover:text-[var(--bright-blue)] transition-colors"
+                  >
+                    Healthcare
+                  </a>
+                  <a
+                    href="/#industries"
+                    onClick={() => setActiveDropdown(null)}
+                    className="block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--elevated)] hover:text-[var(--bright-blue)] transition-colors"
+                  >
+                    Retail &amp; Commerce
+                  </a>
+                  <a
+                    href="/#industries"
+                    onClick={() => setActiveDropdown(null)}
+                    className="block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--elevated)] hover:text-[var(--bright-blue)] transition-colors"
+                  >
+                    Professional Services
+                  </a>
+                  <a
+                    href="/#industries"
+                    onClick={() => setActiveDropdown(null)}
+                    className="block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--elevated)] hover:text-[var(--bright-blue)] transition-colors"
+                  >
+                    Logistics &amp; Operations
+                  </a>
+                </div>
+                <div className="mt-1.5 pt-1.5 border-t border-[var(--border-subtle)]">
+                  <a
+                    href="/#industries"
+                    onClick={() => setActiveDropdown(null)}
+                    className="flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-semibold text-[var(--bright-blue)] hover:bg-[var(--elevated)] transition-colors"
+                  >
+                    <span>View all</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="/services#approach" className="nav-link">How we work</a>
+          <a href="/services#why-mella" className="nav-link">Why Mella</a>
+          <Link href="/#faq" className="nav-link">FAQ</Link>
         </nav>
 
         {/* Right Action: Theme toggle + CTA */}
@@ -429,23 +504,24 @@ export default function CustomSoftwareDevelopmentPage() {
           </a>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-full border border-[var(--border-subtle)] hover:border-[var(--border-blue)] text-[var(--text-primary)]"
+            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--primary-blue)] transition-colors"
             aria-label="Toggle navigation menu"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </header>
 
-      {/* Mobile Drawer */}
+      {/* ── Mobile Navigation Drawer ── */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 top-[72px] z-40 bg-[var(--bg)]/98 backdrop-blur-xl md:hidden overflow-y-auto px-6 py-6 border-b border-[var(--border-subtle)] space-y-6">
+        <div className="mobile-nav-drawer md:hidden fixed top-[74px] left-3 right-3 z-[99] rounded-3xl bg-[var(--surface)]/98 backdrop-blur-2xl border border-[var(--border-subtle)] shadow-[0_20px_50px_rgba(0,0,0,0.3)] p-5 space-y-4 max-h-[82vh] overflow-y-auto animate-in fade-in slide-in-from-top-4 duration-200">
           <div className="border-b border-[var(--border-subtle)] pb-3">
             <button
+              type="button"
               onClick={() => setMobileExpanded(mobileExpanded === 'solutions' ? null : 'solutions')}
               className="w-full flex items-center justify-between py-2 text-base font-semibold text-[var(--text-primary)]"
             >
-              <span className="text-[var(--bright-blue)]">Services</span>
+              <span>Services</span>
               <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileExpanded === 'solutions' ? 'rotate-180 text-[var(--bright-blue)]' : 'text-[var(--text-muted)]'}`} />
             </button>
             {mobileExpanded === 'solutions' && (
@@ -469,63 +545,110 @@ export default function CustomSoftwareDevelopmentPage() {
                   onClick={() => setMobileMenuOpen(false)}
                   className="block py-1.5 hover:text-[var(--bright-blue)] transition-colors"
                 >
-                  System Integration
+                  System Integration &amp; Automation
                 </Link>
                 <Link
                   href="/services"
                   onClick={() => setMobileMenuOpen(false)}
                   className="inline-flex items-center gap-1 font-semibold text-[var(--bright-blue)] pt-1"
                 >
-                  View all services <ArrowUpRight className="w-3.5 h-3.5" />
+                  <span>View all services</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             )}
           </div>
+
+          <div className="border-b border-[var(--border-subtle)] pb-3">
+            <Link
+              href="/projects"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block py-2 text-base font-semibold text-[var(--text-primary)] hover:text-[var(--bright-blue)] transition-colors"
+            >
+              Work
+            </Link>
+          </div>
+
+          <div className="border-b border-[var(--border-subtle)] pb-3">
+            <button
+              type="button"
+              onClick={() => setMobileExpanded(mobileExpanded === 'industries' ? null : 'industries')}
+              className="w-full flex items-center justify-between py-2 text-base font-semibold text-[var(--text-primary)]"
+            >
+              <span>Industries</span>
+              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileExpanded === 'industries' ? 'rotate-180 text-[var(--bright-blue)]' : 'text-[var(--text-muted)]'}`} />
+            </button>
+            {mobileExpanded === 'industries' && (
+              <div className="pl-3 pt-2 space-y-2 text-sm text-[var(--text-secondary)]">
+                <a
+                  href="/#industries"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-1.5 hover:text-[var(--bright-blue)] transition-colors"
+                >
+                  Manufacturing
+                </a>
+                <a
+                  href="/#industries"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-1.5 hover:text-[var(--bright-blue)] transition-colors"
+                >
+                  Healthcare
+                </a>
+                <a
+                  href="/#industries"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-1.5 hover:text-[var(--bright-blue)] transition-colors"
+                >
+                  Retail &amp; Commerce
+                </a>
+                <a
+                  href="/#industries"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-1.5 hover:text-[var(--bright-blue)] transition-colors"
+                >
+                  Professional Services
+                </a>
+                <a
+                  href="/#industries"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-1.5 hover:text-[var(--bright-blue)] transition-colors"
+                >
+                  Logistics &amp; Operations
+                </a>
+              </div>
+            )}
+          </div>
+
           <div className="border-b border-[var(--border-subtle)] pb-3">
             <a
-              href="#capabilities"
+              href="/services#approach"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-1 text-base font-semibold text-[var(--text-primary)] hover:text-[var(--bright-blue)] transition-colors"
+              className="block py-2 text-base font-semibold text-[var(--text-primary)] hover:text-[var(--bright-blue)] transition-colors"
             >
-              Capabilities
+              How we work
             </a>
           </div>
+
           <div className="border-b border-[var(--border-subtle)] pb-3">
             <a
-              href="#user-centered"
+              href="/services#why-mella"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-1 text-base font-semibold text-[var(--text-primary)] hover:text-[var(--bright-blue)] transition-colors"
+              className="block py-2 text-base font-semibold text-[var(--text-primary)] hover:text-[var(--bright-blue)] transition-colors"
             >
-              User-Centered Development
+              Why Mella
             </a>
           </div>
+
           <div className="border-b border-[var(--border-subtle)] pb-3">
-            <a
-              href="#process"
+            <Link
+              href="/#faq"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-1 text-base font-semibold text-[var(--text-primary)] hover:text-[var(--bright-blue)] transition-colors"
-            >
-              5-Step Process
-            </a>
-          </div>
-          <div className="border-b border-[var(--border-subtle)] pb-3">
-            <a
-              href="#featured-projects"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-1 text-base font-semibold text-[var(--text-primary)] hover:text-[var(--bright-blue)] transition-colors"
-            >
-              Featured Projects
-            </a>
-          </div>
-          <div className="border-b border-[var(--border-subtle)] pb-3">
-            <a
-              href="#faq"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-1 text-base font-semibold text-[var(--text-primary)] hover:text-[var(--bright-blue)] transition-colors"
+              className="block py-2 text-base font-semibold text-[var(--text-primary)] hover:text-[var(--bright-blue)] transition-colors"
             >
               FAQ
-            </a>
+            </Link>
           </div>
+
           <div className="pt-2">
             <a
               href="#contact"
