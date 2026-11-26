@@ -320,8 +320,8 @@ export default function ClinicManagementPage() {
             </blockquote>
             <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-6">
               <div>
-                <div className="font-bold text-[var(--text-primary)]">Dr. Selamawit Bekele</div>
-                <div className="text-xs text-[var(--text-secondary)] font-mono">Medical Director · Bethel Specialized Clinic</div>
+                <div className="font-bold text-[var(--text-primary)]">Dr. Cherenet Ayele</div>
+                <div className="text-xs text-[var(--text-secondary)] font-mono">Medical Director · Feya Medium Clinic</div>
               </div>
               <span className="text-xs font-mono text-emerald-500 font-bold px-3 py-1 rounded-full bg-emerald-500/10">
                 Verified Client

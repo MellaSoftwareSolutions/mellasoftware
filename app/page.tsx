@@ -241,9 +241,9 @@ export default function Page() {
     {
       quote:
         'Our clinic moved from disorganized paper files to a fast electronic health record system without disrupting patient consultations. Staff training was thorough, and support has been dependable.',
-      author: 'Dr. Selamawit B.',
+      author: 'Dr. Cherenet Ayele',
       role: 'Medical Director',
-      company: 'Private Ambulatory & Diagnostic Clinic',
+      company: 'Feya Medium Clinic',
       project: 'Clinic Management System',
     },
     {
