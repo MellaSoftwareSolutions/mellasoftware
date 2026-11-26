@@ -45,26 +45,26 @@ file:
 
 # Your application specific build command 
 build:
-  command: "docker build -t mella-image ."
+  command: "docker compose down --remove-orphans && docker compose build"
 
 # Your application specific run command
 run:
-  command: "docker run -d -p 3033:3033 --name mella-container mella-image"
+  command: "docker compose up -d"
 
 
 # Domains to expose through the reverse proxy(optional)
 # Add as many domains as needed
 domains:
-  # - host: mellasoftware.org
-  #   port: 3033
-  #   tls: true
+  - host: mellasoftware.org
+    port: 3033
+    tls: true
 
 
 proxy:
   #leave empty if you don't want to use a reverse proxy
-  # provider: Nginx
+  provider: Nginx
 
 tls:
   #leave empty if you don't want to use TLS
-  # provider: letsencrypt
-  # email: "mellasoftwaresolutions@gmail.com"
+  provider: letsencrypt
+  email: "mellasoftwaresolutions@gmail.com"
