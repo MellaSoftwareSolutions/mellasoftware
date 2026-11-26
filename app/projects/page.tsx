@@ -33,6 +33,9 @@ interface ProjectItem {
   category: string
   industry: string
   industryFilter: 'all' | 'manufacturing' | 'healthcare' | 'logistics' | 'commercial' | 'digital'
+  isInHouse?: boolean
+  logoBg?: string
+  logoFit?: string
   description: string
   highlights: string[]
   icon: React.ComponentType<{ className?: string }>
@@ -78,11 +81,14 @@ const projects: ProjectItem[] = [
     category: 'Custom Software Development',
     industry: 'Logistics & Transit',
     industryFilter: 'logistics',
+    isInHouse: true,
+    logoBg: 'bg-[#FAF7F0]',
+    logoFit: 'object-contain p-3',
     description:
       'A crowd-powered logistics marketplace connecting senders with verified daily commuters traveling in the same direction, backed by Fayda ID verification.',
     highlights: ['Fayda National ID Sync', 'Dynamic QR Handshake', 'Real-Time GPS Route Matching', 'Escrow Payout Releases'],
     icon: Truck,
-    image: '/images/projects/egre-menged.jpg',
+    image: '/images/projects/egre-menged-logo.jpg',
     gradient: 'from-[#0C1527] via-[#152B52] to-[#2563FF]',
   },
   {
@@ -92,11 +98,14 @@ const projects: ProjectItem[] = [
     category: 'Custom Software Development',
     industry: 'Digital Products & Media',
     industryFilter: 'digital',
+    isInHouse: true,
+    logoBg: 'bg-[#092329]',
+    logoFit: 'object-cover',
     description:
       'A milestone-based escrow platform protecting advertiser capital and ensuring marketing creators get paid promptly upon verified deliverables.',
     highlights: ['Milestone Escrow Vaults', 'Automated Dispute Arbiter', 'Multi-Currency Settlement', 'Multi-Tier Approvals'],
     icon: ShieldCheck,
-    image: '/images/projects/advouch.jpg',
+    image: '/images/projects/advouch-logo.jpg',
     gradient: 'from-[#1A102F] via-[#2D1B4E] to-[#6366F1]',
   },
   {
@@ -217,12 +226,14 @@ export default function ProjectsOverviewPage() {
   const [activeDropdown, setActiveDropdown] = useState<'solutions' | 'industries' | null>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [mobileExpanded, setMobileExpanded] = useState<'solutions' | 'industries' | null>(null)
-  const [filter, setFilter] = useState<'all' | 'manufacturing' | 'healthcare' | 'logistics' | 'commercial' | 'digital'>('all')
+  const [filter, setFilter] = useState<'all' | 'in-house' | 'manufacturing' | 'healthcare' | 'logistics' | 'commercial' | 'digital'>('all')
 
   const filteredProjects =
     filter === 'all'
       ? projects
-      : projects.filter((p) => p.industryFilter === filter)
+      : filter === 'in-house'
+        ? projects.filter((p) => p.isInHouse)
+        : projects.filter((p) => p.industryFilter === filter)
 
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] transition-colors duration-300 relative selection:bg-[#2563FF] selection:text-white">
@@ -630,6 +641,7 @@ export default function ProjectsOverviewPage() {
           <div className="pt-4 flex flex-wrap gap-2.5">
             {[
               { id: 'all', label: 'All Projects (12)' },
+              { id: 'in-house', label: 'In-House Projects (2)' },
               { id: 'manufacturing', label: 'Manufacturing & Industry (2)' },
               { id: 'healthcare', label: 'Healthcare & Pharma (2)' },
               { id: 'logistics', label: 'Logistics & Supply Chain (2)' },
@@ -675,17 +687,25 @@ export default function ProjectsOverviewPage() {
                   className="rounded-[32px] border border-[var(--border-subtle)] hover:border-[var(--border-blue)] bg-[var(--bg)] p-7 flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1.5 shadow-sm space-y-6 overflow-hidden"
                 >
                   <div className="space-y-5">
-                    {/* Authentic Real-Life Photography with Black-to-Blue Gradient Overlay */}
-                    <div className="h-48 w-full rounded-2xl overflow-hidden relative border border-white/10 group-hover:scale-[1.01] transition-transform duration-500 shadow-inner bg-slate-950">
+                    {/* Authentic Real-Life Photography or Official Brand Logo */}
+                    <div className={`h-48 w-full rounded-2xl overflow-hidden relative border border-[var(--border-subtle)] group-hover:scale-[1.01] transition-transform duration-500 shadow-inner ${proj.logoBg || 'bg-slate-950'}`}>
                       {proj.image && (
                         <img
                           src={proj.image}
                           alt={proj.title}
-                          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                          className={`w-full h-full ${proj.logoFit || 'object-cover'} transition-transform duration-700 ease-out group-hover:scale-105`}
                         />
                       )}
-                      {/* Unified Black-to-Blue Gradient Overlay for high-contrast legibility */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-[#0A1A4A]/40 to-transparent pointer-events-none transition-opacity duration-300" />
+                      {/* Unified Black-to-Blue Gradient Overlay for photos (omitted on clean brand logos) */}
+                      {!proj.isInHouse && (
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-[#0A1A4A]/40 to-transparent pointer-events-none transition-opacity duration-300" />
+                      )}
+
+                      {proj.isInHouse && (
+                        <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#2563FF] text-white text-[10px] font-mono font-bold uppercase tracking-wider shadow-md">
+                          In-House Project
+                        </div>
+                      )}
                       
                       {/* Discrete Corner Icon Badge */}
                       <div className="absolute top-3 right-3 w-9 h-9 rounded-xl bg-black/60 backdrop-blur-md border border-white/20 text-white flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
@@ -694,7 +714,7 @@ export default function ProjectsOverviewPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-xs font-mono text-[var(--bright-blue)] font-bold">
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--bright-blue)] font-bold">
                         <span>{proj.industry}</span>
                       </div>
                       <h3 className="text-2xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--bright-blue)] transition-colors leading-snug">

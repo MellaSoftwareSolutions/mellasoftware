@@ -1208,7 +1208,7 @@ export default function Page() {
 
             {/* Grid of Other Projects: AdVouch, Egre Menged, Mizan Net, School ERP, Restaurant POS */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
-              {/* AdVouch (With Image) */}
+              {/* AdVouch (In-House Project — With Own Logo) */}
               <a
                 href="https://advouch.com"
                 target="_blank"
@@ -1216,16 +1216,20 @@ export default function Page() {
                 className="rounded-3xl border border-[var(--border-subtle)] hover:border-[var(--border-blue)] transition-all duration-300 bg-[var(--surface)] p-6 space-y-4 group flex flex-col justify-between"
               >
                 <div className="space-y-4">
-                  {/* Real-Life Marketing Agency Photo */}
-                  <div className="h-44 w-full rounded-xl overflow-hidden relative border border-white/10 group-hover:scale-[1.02] transition-transform duration-500 shadow-inner bg-slate-950">
+                  {/* AdVouch Brand Logo */}
+                  <div className="h-44 w-full rounded-xl overflow-hidden relative border border-[var(--border-subtle)] group-hover:scale-[1.02] transition-transform duration-500 shadow-inner bg-[#092329]">
                     <img
-                      src="/images/projects/advouch.jpg"
-                      alt="AdVouch Escrow Platform"
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                      src="/images/projects/advouch-logo.jpg"
+                      alt="AdVouch Official Logo"
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-[#0A1A4A]/40 to-transparent pointer-events-none" />
                   </div>
-                  <span className="text-xs font-mono text-[var(--bright-blue)] font-semibold uppercase">Advertising Escrow</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[rgba(37,99,255,0.12)] border border-[var(--border-blue)] text-[10px] font-mono font-bold text-[var(--bright-blue)] uppercase tracking-wider">
+                      In-House Project
+                    </span>
+                    <span className="text-xs font-mono text-[var(--bright-blue)] font-semibold uppercase">Advertising Escrow</span>
+                  </div>
                   <h4 className="text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--bright-blue)] transition-colors">
                     AdVouch
                   </h4>
@@ -1238,22 +1242,26 @@ export default function Page() {
                 </div>
               </a>
 
-              {/* Egre Menged (Now in Grid — With Real-Life Urban Transit Photo) */}
+              {/* Egre Menged (In-House Project — With Own Logo) */}
               <Link
                 href="/projects/egre-menged"
                 className="rounded-3xl border border-[var(--border-subtle)] hover:border-[var(--border-blue)] transition-all duration-300 bg-[var(--surface)] p-6 space-y-4 group flex flex-col justify-between"
               >
                 <div className="space-y-4">
-                  <div className="h-44 w-full rounded-xl overflow-hidden relative border border-white/10 group-hover:scale-[1.02] transition-transform duration-500 shadow-inner bg-slate-950">
+                  <div className="h-44 w-full rounded-xl overflow-hidden relative border border-[var(--border-subtle)] group-hover:scale-[1.02] transition-transform duration-500 shadow-inner bg-[#FAF7F0]">
                     <img
-                      src="/images/projects/egre-menged.jpg"
-                      alt="Egre Menged Parcel Delivery"
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                      src="/images/projects/egre-menged-logo.jpg"
+                      alt="Egre Menged Official Logo"
+                      className="w-full h-full object-contain p-2 transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-[#0A1A4A]/40 to-transparent pointer-events-none" />
                   </div>
 
-                  <span className="text-xs font-mono text-[var(--bright-blue)] font-semibold uppercase">Crowd Logistics</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[rgba(37,99,255,0.12)] border border-[var(--border-blue)] text-[10px] font-mono font-bold text-[var(--bright-blue)] uppercase tracking-wider">
+                      In-House Project
+                    </span>
+                    <span className="text-xs font-mono text-[var(--bright-blue)] font-semibold uppercase">Crowd Logistics</span>
+                  </div>
                   <h4 className="text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--bright-blue)] transition-colors">
                     Egre Menged
                   </h4>
@@ -1671,13 +1679,13 @@ export default function Page() {
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-4">
                 <a
-                  href="mailto:hello@mellasoftware.com"
+                  href="mailto:contact_us@mellasoftware.org"
                   className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#2563FF] transition-colors text-white group"
                 >
                   <Mail className="w-5 h-5 text-[#4D7CFF] shrink-0" />
                   <div>
                     <span className="text-xs font-mono text-slate-400 block">Email us</span>
-                    <span className="font-semibold text-white group-hover:text-[#4D7CFF]">hello@mellasoftware.com</span>
+                    <span className="font-semibold text-white group-hover:text-[#4D7CFF]">contact_us@mellasoftware.org</span>
                   </div>
                 </a>
 
@@ -1821,8 +1829,8 @@ export default function Page() {
                 <a href="#contact" className="hover:text-[var(--text-primary)] transition-colors block">
                   Discuss a project ↗
                 </a>
-                <a href="mailto:hello@mellasoftware.com" className="hover:text-[var(--text-primary)] transition-colors block">
-                  hello@mellasoftware.com
+                <a href="mailto:contact_us@mellasoftware.org" className="hover:text-[var(--text-primary)] transition-colors block">
+                  contact_us@mellasoftware.org
                 </a>
                 <div className="text-xs text-[var(--text-muted)] pt-1">
                   Addis Ababa, Ethiopia · Working internationally

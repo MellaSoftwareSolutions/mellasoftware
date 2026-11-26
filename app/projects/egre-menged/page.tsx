@@ -88,6 +88,14 @@ export default function EgreMengedPage() {
 
           {/* Title & Headline */}
           <div className="space-y-4 max-w-3xl">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="w-14 h-14 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[#FAF7F0] shadow-sm shrink-0 p-1">
+                <img src="/images/projects/egre-menged-logo.jpg" alt="Egre Menged Logo" className="w-full h-full object-contain" />
+              </div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(37,99,255,0.12)] border border-[var(--border-blue)] text-xs font-mono text-[var(--bright-blue)] font-bold uppercase">
+                <span>IN-HOUSE PROJECT</span>
+              </div>
+            </div>
             <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.02]">
               Egre Menged<span className="text-[#2563FF]">.</span>
             </h1>
@@ -433,7 +441,7 @@ export default function EgreMengedPage() {
             We build custom digital products and business management software tailored to your operations.
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
-            <a href="mailto:hello@mellasoftware.com" className="btn-primary btn-md text-sm px-7 py-3.5">
+            <a href="mailto:contact_us@mellasoftware.org" className="btn-primary btn-md text-sm px-7 py-3.5">
               Discuss a project <ArrowUpRight className="w-4 h-4" />
             </a>
             <Link href="/projects" className="btn-ghost btn-md text-sm px-7 py-3.5">

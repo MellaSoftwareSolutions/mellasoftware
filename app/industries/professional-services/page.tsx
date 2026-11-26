@@ -534,15 +534,19 @@ export default function ProfessionalServicesIndustryPage() {
               className="rounded-3xl overflow-hidden bg-[var(--surface)] border border-[var(--border-subtle)] hover:border-[var(--border-blue)] transition-all group shadow-lg flex flex-col justify-between"
             >
               <div>
-                <div className="h-64 w-full relative overflow-hidden bg-slate-950">
+                <div className="h-64 w-full relative overflow-hidden bg-[#092329]">
                   <img
-                    src="/images/projects/advouch.jpg"
-                    alt="AdVouch Escrow & Media Platform"
+                    src="/images/projects/advouch-logo.jpg"
+                    alt="AdVouch Official Logo"
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-[#0A1A4A]/40 to-transparent pointer-events-none" />
-                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-xs font-mono text-[var(--bright-blue)] font-bold">
-                    DIGITAL ESCROW &amp; VOUCHERS
+                  <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                    <span className="px-3 py-1 rounded-full bg-[#2563FF] text-white text-xs font-mono font-bold shadow-sm">
+                      IN-HOUSE PROJECT
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-xs font-mono text-white font-bold">
+                      DIGITAL ESCROW
+                    </span>
                   </div>
                 </div>
                 <div className="p-8 space-y-3">
@@ -635,7 +639,7 @@ export default function ProfessionalServicesIndustryPage() {
               <div className="space-y-4 pt-4">
                 <div className="flex items-center gap-3 text-sm text-[var(--text-secondary)]">
                   <Mail className="w-4 h-4 text-[var(--bright-blue)]" />
-                  <span>property@mellasoftware.org</span>
+                  <span>contact_us@mellasoftware.org</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-[var(--text-secondary)]">
                   <Phone className="w-4 h-4 text-[var(--bright-blue)]" />

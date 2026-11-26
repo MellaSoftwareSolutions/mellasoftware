@@ -108,8 +108,16 @@ export default function AdVouchCaseStudyPage() {
           </div>
 
           <div className="space-y-4 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(37,99,255,0.08)] border border-[var(--border-blue)] text-xs font-mono text-[var(--bright-blue)] font-bold uppercase">
-              <span>DIGITAL PRODUCT CASE STUDY</span>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="w-14 h-14 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[#092329] shadow-sm shrink-0">
+                <img src="/images/projects/advouch-logo.jpg" alt="AdVouch Logo" className="w-full h-full object-cover" />
+              </div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(37,99,255,0.12)] border border-[var(--border-blue)] text-xs font-mono text-[var(--bright-blue)] font-bold uppercase">
+                <span>IN-HOUSE PROJECT</span>
+              </div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(37,99,255,0.06)] border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-secondary)] font-bold uppercase">
+                <span>DIGITAL PRODUCT CASE STUDY</span>
+              </div>
             </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-[#1237A6] dark:text-[#4D7CFF]">
