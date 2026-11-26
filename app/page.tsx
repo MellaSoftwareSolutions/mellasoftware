@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { submitContactForm } from '@/lib/contact'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -72,10 +73,26 @@ export default function Page() {
     return () => clearTimeout(timer)
   }, [])
 
-  const handleContactSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
+
+  const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!formData.name.trim() || !formData.contact.trim()) return
-    setContactSubmitted(true)
+    if (!formData.name.trim() || !formData.contact.trim() || isSubmitting) return
+    setIsSubmitting(true)
+    setSubmitError(null)
+    const result = await submitContactForm({
+      name: formData.name,
+      contact: formData.contact,
+      message: formData.message,
+      source: 'Homepage',
+    })
+    setIsSubmitting(false)
+    if (result.ok) {
+      setContactSubmitted(true)
+    } else {
+      setSubmitError(result.error || 'Could not send inquiry. Please email contact_us@mellasoftware.org directly.')
+    }
   }
 
   // 02. What We Help You Solve (Detailed descriptions)
@@ -1779,11 +1796,18 @@ export default function Page() {
                     />
                   </div>
 
+                  {submitError && (
+                    <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3.5 py-2.5">
+                      {submitError}
+                    </p>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full btn-primary btn-lg text-base font-bold flex items-center justify-center gap-2 py-3.5 mt-2"
+                    disabled={isSubmitting}
+                    className="w-full btn-primary btn-lg text-base font-bold flex items-center justify-center gap-2 py-3.5 mt-2 disabled:opacity-60"
                   >
-                    <span>Discuss a project</span>
+                    <span>{isSubmitting ? 'Sending...' : 'Discuss a project'}</span>
                     <ArrowUpRight className="w-5 h-5" />
                   </button>
                 </form>

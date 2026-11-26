@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { submitContactForm } from '@/lib/contact'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -60,9 +61,26 @@ export default function ManufacturingIndustryPage() {
     }
   }, [])
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setContactSubmitted(true)
+    if (!formData.name.trim() || !formData.contact.trim() || isSubmitting) return
+    setIsSubmitting(true)
+    setSubmitError(null)
+    const result = await submitContactForm({
+      name: formData.name,
+      contact: formData.contact,
+      message: formData.message,
+      source: 'Industries - Manufacturing',
+    })
+    setIsSubmitting(false)
+    if (result.ok) {
+      setContactSubmitted(true)
+    } else {
+      setSubmitError(result.error || 'Could not send inquiry. Please email contact_us@mellasoftware.org directly.')
+    }
   }
 
   return (
@@ -707,7 +725,13 @@ export default function ManufacturingIndustryPage() {
                     />
                   </div>
 
-                  <button type="submit" className="btn-pill btn-primary w-full py-3.5 text-sm font-semibold shadow-lg">
+                  {submitError && (
+                    <p className="text-xs text-red-500 bg-red-500/10 border border-red-500/30 rounded-xl px-3.5 py-2.5">
+                      {submitError}
+                    </p>
+                  )}
+
+                  <button type="submit" disabled={isSubmitting} className="btn-pill btn-primary w-full py-3.5 text-sm font-semibold shadow-lg disabled:opacity-60">
                     Book Plant Discovery Session →
                   </button>
                 </form>

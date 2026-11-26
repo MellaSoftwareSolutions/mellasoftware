@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
+import { submitContactForm } from '@/lib/contact'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -330,13 +331,27 @@ export default function SystemIntegrationPage() {
   const [formSubmitted, setFormSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const [submitError, setSubmitError] = useState<string | null>(null)
+
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (isSubmitting) return
     setIsSubmitting(true)
-    setTimeout(() => {
-      setIsSubmitting(false)
+    setSubmitError(null)
+    const contactLine = [formData.email, formData.phone].filter(Boolean).join(' | ')
+    const fullMessage = `Company: ${formData.company || 'N/A'}\nIntegration Need: ${formData.integrationType}\n\n${formData.message}`
+    const result = await submitContactForm({
+      name: formData.name,
+      contact: contactLine,
+      message: fullMessage,
+      source: 'System Integration & Automation',
+    })
+    setIsSubmitting(false)
+    if (result.ok) {
       setFormSubmitted(true)
-    }, 800)
+    } else {
+      setSubmitError(result.error || 'Could not send inquiry. Please email contact_us@mellasoftware.org directly.')
+    }
   }
 
   return (
@@ -1410,6 +1425,12 @@ export default function SystemIntegrationPage() {
                       className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-white text-sm focus:border-[var(--bright-blue)] focus:outline-none transition-colors placeholder:text-slate-500"
                     />
                   </div>
+
+                  {submitError && (
+                    <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3.5 py-2.5">
+                      {submitError}
+                    </p>
+                  )}
 
                   <button
                     type="submit"

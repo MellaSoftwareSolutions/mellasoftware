@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { submitContactForm } from '@/lib/contact'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -332,13 +333,27 @@ export default function CustomSoftwareDevelopmentPage() {
   const [formSubmitted, setFormSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const [submitError, setSubmitError] = useState<string | null>(null)
+
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (isSubmitting) return
     setIsSubmitting(true)
-    setTimeout(() => {
-      setIsSubmitting(false)
+    setSubmitError(null)
+    const contactLine = [formData.email, formData.phone].filter(Boolean).join(' | ')
+    const fullMessage = `Company: ${formData.company || 'N/A'}\nProject Type: ${formData.projectType}\n\n${formData.message}`
+    const result = await submitContactForm({
+      name: formData.name,
+      contact: contactLine,
+      message: fullMessage,
+      source: 'Custom Software Development',
+    })
+    setIsSubmitting(false)
+    if (result.ok) {
       setFormSubmitted(true)
-    }, 800)
+    } else {
+      setSubmitError(result.error || 'Could not send inquiry. Please email contact_us@mellasoftware.org directly.')
+    }
   }
 
   return (
@@ -1485,10 +1500,16 @@ export default function CustomSoftwareDevelopmentPage() {
                     />
                   </div>
 
+                  {submitError && (
+                    <p className="text-xs text-red-500 bg-red-500/10 border border-red-500/30 rounded-xl px-3.5 py-2.5">
+                      {submitError}
+                    </p>
+                  )}
+
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="btn-pill btn-primary w-full py-3.5 text-sm font-semibold flex items-center justify-center gap-2"
+                    className="btn-pill btn-primary w-full py-3.5 text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
                   >
                     {isSubmitting ? (
                       <span>Sending inquiry...</span>

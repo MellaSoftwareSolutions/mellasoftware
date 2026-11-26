@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { submitContactForm } from '@/lib/contact'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -63,10 +64,26 @@ export default function ServicesPage() {
     }
   }, [])
 
-  const handleContactSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
+
+  const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!formData.name.trim() || !formData.contact.trim()) return
-    setContactSubmitted(true)
+    if (!formData.name.trim() || !formData.contact.trim() || isSubmitting) return
+    setIsSubmitting(true)
+    setSubmitError(null)
+    const result = await submitContactForm({
+      name: formData.name,
+      contact: formData.contact,
+      message: formData.message,
+      source: 'Services Overview',
+    })
+    setIsSubmitting(false)
+    if (result.ok) {
+      setContactSubmitted(true)
+    } else {
+      setSubmitError(result.error || 'Could not send inquiry. Please email contact_us@mellasoftware.org directly.')
+    }
   }
 
   // 02. Problem Highlights
@@ -1333,12 +1350,19 @@ export default function ServicesPage() {
                     />
                   </div>
 
+                  {submitError && (
+                    <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3.5 py-2.5">
+                      {submitError}
+                    </p>
+                  )}
+
                   <div className="pt-2 flex flex-col sm:flex-row gap-3">
                     <button
                       type="submit"
-                      className="btn-pill btn-md bg-[#2563FF] text-white hover:bg-[#1237A6] justify-center text-sm font-bold w-full sm:w-auto"
+                      disabled={isSubmitting}
+                      className="btn-pill btn-md bg-[#2563FF] text-white hover:bg-[#1237A6] justify-center text-sm font-bold w-full sm:w-auto disabled:opacity-60"
                     >
-                      Discuss Your Project <ArrowRight className="w-4 h-4 ml-1" />
+                      {isSubmitting ? 'Sending...' : 'Discuss Your Project'} <ArrowRight className="w-4 h-4 ml-1" />
                     </button>
                     <a
                       href="mailto:contact_us@mellasoftware.org"
