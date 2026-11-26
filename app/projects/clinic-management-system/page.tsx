@@ -280,6 +280,38 @@ export default function ClinicManagementPage() {
             </div>
           </div>
 
+          {/* Featured Client Video Testimonial */}
+          <div className="rounded-3xl border border-[var(--border-blue)] bg-[var(--surface)] overflow-hidden shadow-lg max-w-4xl mx-auto">
+            <div className="p-6 sm:p-8 border-b border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--bright-blue)]">
+                  Client Video Testimonial
+                </span>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] mt-1">
+                  Hear directly from our clinic <em className="italic font-normal text-[var(--bright-blue)]">partner</em>.
+                </h3>
+              </div>
+              <a
+                href="https://youtu.be/kHC7ZxRaT8E"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[var(--bright-blue)] hover:underline shrink-0"
+              >
+                Watch on YouTube <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+            <div className="aspect-video w-full bg-black">
+              <iframe
+                src="https://www.youtube.com/embed/kHC7ZxRaT8E"
+                title="Clinic Management System Client Testimonial"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                loading="lazy"
+                className="w-full h-full border-0"
+              />
+            </div>
+          </div>
+
           {/* Testimonial Quote */}
           <div className="p-8 sm:p-10 rounded-3xl border border-[var(--border-blue)] bg-[rgba(37,99,255,0.04)] space-y-6 max-w-4xl mx-auto">
             <Quote className="w-10 h-10 text-[var(--bright-blue)] opacity-30" />

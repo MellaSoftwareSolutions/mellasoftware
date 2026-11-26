@@ -1596,6 +1596,51 @@ export default function Page() {
           </div>
         </div>
 
+        {/* Featured Clinic Video Testimonial Spotlight */}
+        <div className="section-shell pt-10">
+          <div className="rounded-3xl border border-[var(--border-blue)] bg-[var(--surface)] overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-7 aspect-video w-full bg-black">
+              <iframe
+                src="https://www.youtube.com/embed/kHC7ZxRaT8E"
+                title="Clinic Management System Client Testimonial"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                loading="lazy"
+                className="w-full h-full border-0"
+              />
+            </div>
+            <div className="lg:col-span-5 p-7 sm:p-9 space-y-4">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(37,99,255,0.1)] border border-[var(--border-blue)] text-xs font-mono font-bold text-[var(--bright-blue)] uppercase tracking-wider">
+                Featured Video Testimonial
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1237A6] dark:text-[#4D7CFF]">
+                Clinic Management System in <em className="italic font-normal text-[var(--bright-blue)]">practice</em>.
+              </h3>
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                Watch how our Clinic Management System streamlined patient records, outpatient queues, and daily clinical workflows.
+              </p>
+              <div className="pt-2 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/projects/clinic-management-system"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--bright-blue)] hover:underline"
+                >
+                  <span>Explore Clinic Case Study</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href="https://youtu.be/kHC7ZxRaT8E"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--bright-blue)] transition-colors"
+                >
+                  <span>Watch on YouTube</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Continuous Right-to-Left Infinite Marquee Track with Edge Fades */}
         <div className="relative w-full overflow-hidden pt-8 pb-4">
           {/* Edge Gradient Masks for Smooth Infinite Look */}
