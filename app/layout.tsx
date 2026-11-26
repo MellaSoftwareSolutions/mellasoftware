@@ -126,7 +126,7 @@ const jsonLd = {
           '@type': 'ContactPoint',
           telephone: '+251944741857',
           contactType: 'sales and customer service',
-          email: 'hello@mellasoftware.com',
+          email: 'contact_us@mellasoftware.org',
           areaServed: 'Worldwide',
           availableLanguage: ['English', 'Amharic'],
         },
@@ -234,7 +234,7 @@ const jsonLd = {
           name: 'How does Mella work with clients on new projects?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'We provide direct access to the engineering team with clear project scopes and realistic timelines. Clients can work with us on defined-scope system builds or through dedicated engineering arrangements. You can contact us at hello@mellasoftware.com or call +251 944 741 857 / +251 713 184 474.',
+            text: 'We provide direct access to the engineering team with clear project scopes and realistic timelines. Clients can work with us on defined-scope system builds or through dedicated engineering arrangements. You can contact us at contact_us@mellasoftware.org or call +251 944 741 857 / +251 713 184 474.',
           },
         },
       ],

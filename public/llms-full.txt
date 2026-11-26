@@ -14,7 +14,7 @@
 - **Operating Model**: Software engineering company combining in-house product development (like AdVouch) with dedicated client engineering partnerships.
 - **Official Domain**: https://mellasoftware.org
 - **GitHub Organization**: https://github.com/MellaSoftwareSolutions
-- **Contact Email**: hello@mellasoftware.com
+- **Contact Email**: contact_us@mellasoftware.org
 - **Direct Telephone**: +251 944 741 857 / +251 713 184 474
 - **Working Hours**: Monday – Friday, 09:00 – 18:00 East Africa Time (EAT / UTC+3)
 - **Languages**: English, Amharic

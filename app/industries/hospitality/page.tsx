@@ -634,7 +634,7 @@ export default function HospitalityIndustryPage() {
               <div className="space-y-4 pt-4">
                 <div className="flex items-center gap-3 text-sm text-[var(--text-secondary)]">
                   <Mail className="w-4 h-4 text-[var(--bright-blue)]" />
-                  <span>hospitality@mellasoftware.org</span>
+                  <span>contact_us@mellasoftware.org</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-[var(--text-secondary)]">
                   <Phone className="w-4 h-4 text-[var(--bright-blue)]" />

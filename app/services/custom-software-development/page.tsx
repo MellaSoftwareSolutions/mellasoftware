@@ -1339,8 +1339,8 @@ export default function CustomSoftwareDevelopmentPage() {
               <div className="pt-4 space-y-3 font-mono text-xs text-[var(--text-secondary)]">
                 <div className="flex items-center gap-3">
                   <Mail className="w-4 h-4 text-[var(--bright-blue)]" />
-                  <a href="mailto:hello@mellasoftware.com" className="hover:text-[var(--bright-blue)] transition-colors">
-                    hello@mellasoftware.com
+                  <a href="mailto:contact_us@mellasoftware.org" className="hover:text-[var(--bright-blue)] transition-colors">
+                    contact_us@mellasoftware.org
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
@@ -1540,8 +1540,8 @@ export default function CustomSoftwareDevelopmentPage() {
                 <a href="#contact" className="hover:text-[var(--text-primary)] transition-colors block">
                   Discuss a project ↗
                 </a>
-                <a href="mailto:hello@mellasoftware.com" className="hover:text-[var(--text-primary)] transition-colors block">
-                  hello@mellasoftware.com
+                <a href="mailto:contact_us@mellasoftware.org" className="hover:text-[var(--text-primary)] transition-colors block">
+                  contact_us@mellasoftware.org
                 </a>
                 <div className="text-xs text-[var(--text-muted)] pt-1">
                   Addis Ababa, Ethiopia · Working internationally

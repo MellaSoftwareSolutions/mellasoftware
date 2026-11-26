@@ -1234,13 +1234,13 @@ export default function ServicesPage() {
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-4">
                 <a
-                  href="mailto:hello@mellasoftware.com"
+                  href="mailto:contact_us@mellasoftware.org"
                   className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#2563FF] transition-colors text-white group"
                 >
                   <Mail className="w-5 h-5 text-[#4D7CFF] shrink-0" />
                   <div>
                     <span className="text-xs font-mono text-slate-400 block">Email us directly</span>
-                    <span className="font-semibold text-white group-hover:text-[#4D7CFF]">hello@mellasoftware.com</span>
+                    <span className="font-semibold text-white group-hover:text-[#4D7CFF]">contact_us@mellasoftware.org</span>
                   </div>
                 </a>
 
@@ -1341,7 +1341,7 @@ export default function ServicesPage() {
                       Discuss Your Project <ArrowRight className="w-4 h-4 ml-1" />
                     </button>
                     <a
-                      href="mailto:hello@mellasoftware.com"
+                      href="mailto:contact_us@mellasoftware.org"
                       className="inline-flex items-center justify-center px-6 py-2.5 rounded-full border border-white/20 text-white hover:bg-white/10 text-sm font-medium transition-colors"
                     >
                       Contact Us Directly
@@ -1390,8 +1390,8 @@ export default function ServicesPage() {
                 <a href="#contact" className="hover:text-[var(--text-primary)] transition-colors block">
                   Discuss a project ↗
                 </a>
-                <a href="mailto:hello@mellasoftware.com" className="hover:text-[var(--text-primary)] transition-colors block">
-                  hello@mellasoftware.com
+                <a href="mailto:contact_us@mellasoftware.org" className="hover:text-[var(--text-primary)] transition-colors block">
+                  contact_us@mellasoftware.org
                 </a>
                 <div className="text-xs text-[var(--text-muted)] pt-1">
                   Addis Ababa, Ethiopia · Working internationally

@@ -464,7 +464,7 @@ export default function SteelOperationsPage() {
             Our engineering team builds custom operational software tailored to your workflows and equipment.
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
-            <a href="mailto:hello@mellasoftware.com" className="btn-primary btn-md text-sm px-7 py-3.5">
+            <a href="mailto:contact_us@mellasoftware.org" className="btn-primary btn-md text-sm px-7 py-3.5">
               Discuss a project <ArrowUpRight className="w-4 h-4" />
             </a>
             <Link href="/projects" className="btn-ghost btn-md text-sm px-7 py-3.5">

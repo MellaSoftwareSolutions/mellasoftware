@@ -1265,8 +1265,8 @@ export default function SystemIntegrationPage() {
               <div className="pt-4 space-y-3 font-mono text-xs text-slate-400">
                 <div className="flex items-center gap-3">
                   <Mail className="w-4 h-4 text-[var(--bright-blue)]" />
-                  <a href="mailto:hello@mellasoftware.com" className="hover:text-white transition-colors">
-                    hello@mellasoftware.com
+                  <a href="mailto:contact_us@mellasoftware.org" className="hover:text-white transition-colors">
+                    contact_us@mellasoftware.org
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
