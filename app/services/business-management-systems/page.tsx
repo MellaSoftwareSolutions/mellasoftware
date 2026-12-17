@@ -41,6 +41,7 @@ import {
   SlidersHorizontal,
   Compass,
 } from 'lucide-react'
+import { PageJsonLd } from '@/components/JsonLd'
 
 export default function BusinessManagementSystemsPage() {
   const [contactSubmitted, setContactSubmitted] = useState(false)
@@ -299,6 +300,7 @@ export default function BusinessManagementSystemsPage() {
 
   return (
     <main id="top" className="relative min-h-screen bg-[var(--bg)] text-[var(--text-primary)] transition-colors duration-300 overflow-hidden font-sans">
+      <PageJsonLd path="/services/business-management-systems" faqs={faqs} />
       {/* ── Sticky Island Header ── */}
       <header className="site-header">
         <Link href="/" className="brand-logo">
@@ -651,7 +653,7 @@ export default function BusinessManagementSystemsPage() {
       )}
 
       {/* ════════════════════════════════════════════════════════════════════
-          01. HERO SECTION (White Background — Clean & Typographic, No Hero Image)
+          01. HERO SECTION (White Background: Clean & Typographic, No Hero Image)
           ════════════════════════════════════════════════════════════════════ */}
       <section className="relative pt-28 pb-20 md:pt-36 md:pb-28 border-b border-[var(--border-subtle)] overflow-hidden bg-white dark:bg-[var(--bg)] text-[var(--text-primary)]">
         {/* Subtle Ambient Background Flare */}
@@ -686,7 +688,7 @@ export default function BusinessManagementSystemsPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          02. THE PROBLEM (Atmospheric Blueprint Dark Backdrop — 100% White Typography)
+          02. THE PROBLEM (Atmospheric Blueprint Dark Backdrop: 100% White Typography)
           ════════════════════════════════════════════════════════════════════ */}
       <section id="problem" className="relative py-20 md:py-28 bg-[#091E68] !text-white overflow-hidden" style={{ color: '#ffffff' }}>
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_45%,#000_60%,transparent_100%)] pointer-events-none" />
@@ -773,7 +775,7 @@ export default function BusinessManagementSystemsPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          03. THE SOLUTION (Light Blue Background — White Cards)
+          03. THE SOLUTION (Light Blue Background: White Cards)
           ════════════════════════════════════════════════════════════════════ */}
       <section id="solution" className="py-20 md:py-28 bg-[#F0F5FF] dark:bg-[rgba(37,99,255,0.06)] border-b border-[var(--border-subtle)] relative">
         <div className="section-shell space-y-14">
@@ -903,7 +905,7 @@ export default function BusinessManagementSystemsPage() {
           </div>
 
           <div className="p-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] text-xs text-[var(--text-muted)] font-mono text-center max-w-3xl mx-auto">
-            Note: We implement capabilities based on your verified project requirements. You only get what your business needs — nothing forced, nothing superfluous.
+            Note: We implement capabilities based on your verified project requirements. You only get what your business needs: nothing forced, nothing superfluous.
           </div>
         </div>
       </section>

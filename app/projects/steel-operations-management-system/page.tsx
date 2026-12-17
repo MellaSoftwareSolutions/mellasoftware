@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import {
@@ -16,20 +17,9 @@ import {
   Gauge,
   Cpu,
 } from 'lucide-react'
+import { PageJsonLd } from '@/components/JsonLd'
 
-export const metadata: Metadata = {
-  title: 'Steel Operations Management System — Industrial Operations Platform | Mella Software',
-  description:
-    'A centralized manufacturing platform managing the full lifecycle from raw material procurement to finished product delivery and financial management.',
-  openGraph: {
-    title: 'Steel Operations Management System — Industrial Platform',
-    description:
-      'Connecting procurement, inventory, production, sales, dispatch, and finance into one integrated operational system.',
-    url: 'https://mellasoftware.org/projects/steel-operations-management-system',
-    siteName: 'Mella Software',
-    type: 'website',
-  },
-}
+export const metadata: Metadata = pageMetadata('/projects/steel-operations-management-system')
 
 export default function SteelOperationsPage() {
   const modules: { num: string; title: string; desc: string; icon: typeof Boxes }[] = [
@@ -85,6 +75,7 @@ export default function SteelOperationsPage() {
 
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] font-sans">
+      <PageJsonLd path="/projects/steel-operations-management-system" />
       {/* ── Sticky Header ── */}
             <header className="site-header">
         <div className="flex items-center gap-2.5 sm:gap-4">
@@ -117,7 +108,7 @@ export default function SteelOperationsPage() {
       </header>
 
       {/* ════════════════════════════════════════════════════════════════════
-          SECTION 1 — OVERVIEW (Hero)
+          SECTION 1: OVERVIEW (Hero)
           ════════════════════════════════════════════════════════════════════ */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
         {/* Moving grid background */}
@@ -148,7 +139,7 @@ export default function SteelOperationsPage() {
 
           {/* Overview paragraph */}
           <p className="text-lg text-[var(--text-secondary)] leading-relaxed max-w-3xl">
-            A centralized platform that manages the entire manufacturing lifecycle — from purchasing raw materials to delivering finished products and tracking payments. It connects procurement, warehouse, production, sales, dispatch, and finance into one integrated system, replacing disconnected spreadsheets, phone calls, and manual paperwork.
+            A centralized platform that manages the entire manufacturing lifecycle, from purchasing raw materials to delivering finished products and tracking payments. It connects procurement, warehouse, production, sales, dispatch, and finance into one integrated system, replacing disconnected spreadsheets, phone calls, and manual paperwork.
           </p>
 
           {/* Quick tags */}
@@ -170,7 +161,7 @@ export default function SteelOperationsPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          SECTION 2 — THE PROBLEM
+          SECTION 2: THE PROBLEM
           ════════════════════════════════════════════════════════════════════ */}
       <section id="problem" className="py-20 md:py-28 border-t border-[var(--border-subtle)]">
         <div className="section-shell max-w-4xl">
@@ -194,7 +185,7 @@ export default function SteelOperationsPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          SECTION 3 — HOW IT WORKS
+          SECTION 3: HOW IT WORKS
           ════════════════════════════════════════════════════════════════════ */}
       <section id="how-it-works" className="py-20 md:py-28 border-t border-[var(--border-subtle)] bg-[var(--surface)]">
         <div className="section-shell max-w-5xl space-y-14">
@@ -205,7 +196,7 @@ export default function SteelOperationsPage() {
             </h2>
           </div>
 
-          {/* Horizontal flow — vertical on mobile */}
+          {/* Horizontal flow: vertical on mobile */}
           <div className="grid grid-cols-1 md:grid-cols-5 gap-px bg-[var(--border-subtle)] rounded-2xl overflow-hidden border border-[var(--border-subtle)]">
             {[
               {
@@ -309,7 +300,7 @@ export default function SteelOperationsPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          SECTION 4 — SYSTEM STRUCTURE (8 Modules)
+          SECTION 4: SYSTEM STRUCTURE (8 Modules)
           ════════════════════════════════════════════════════════════════════ */}
       <section id="modules" className="py-20 md:py-28 border-t border-[var(--border-subtle)]">
         <div className="section-shell max-w-5xl space-y-14">
@@ -369,7 +360,7 @@ export default function SteelOperationsPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          SECTION 5 — KEY CAPABILITIES
+          SECTION 5: KEY CAPABILITIES
           ════════════════════════════════════════════════════════════════════ */}
       <section id="capabilities" className="py-20 md:py-28 border-t border-[var(--border-subtle)] bg-[var(--surface)]">
         <div className="section-shell max-w-5xl space-y-14">
@@ -417,7 +408,7 @@ export default function SteelOperationsPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          SECTION 6 — IMPACT
+          SECTION 6: IMPACT
           ════════════════════════════════════════════════════════════════════ */}
       <section id="impact" className="py-20 md:py-28 border-t border-[var(--border-subtle)]">
         <div className="section-shell max-w-4xl">
@@ -427,7 +418,7 @@ export default function SteelOperationsPage() {
             </div>
             <div className="md:col-span-8">
               <p className="text-xl sm:text-2xl font-medium leading-relaxed text-[var(--text-primary)]">
-                SOMS gives manufacturing leadership a connected view of the entire operation — enabling them to track true production costs, eliminate material loss blind spots, and make confident decisions based on reliable, real-time operational data.
+                SOMS gives manufacturing leadership a connected view of the entire operation, so they can track true production costs, eliminate material loss blind spots, and make confident decisions based on reliable, real-time operational data.
               </p>
             </div>
           </div>

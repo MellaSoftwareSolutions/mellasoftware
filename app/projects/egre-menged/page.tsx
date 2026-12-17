@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import {
@@ -17,24 +18,14 @@ import {
   Navigation,
   CheckCircle2,
 } from 'lucide-react'
+import { PageJsonLd } from '@/components/JsonLd'
 
-export const metadata: Metadata = {
-  title: 'Egre Menged — Crowd-Powered Delivery Network | Mella Software',
-  description:
-    'A crowd-powered delivery marketplace that makes moving items more affordable by connecting senders with Fayda-verified travelers already heading in the same direction.',
-  openGraph: {
-    title: 'Egre Menged — Crowd-Powered Delivery Network',
-    description:
-      'A crowd-powered delivery platform verified with National Fayda ID and secured with QR escrow payments.',
-    url: 'https://mellasoftware.org/projects/egre-menged',
-    siteName: 'Mella Software',
-    type: 'website',
-  },
-}
+export const metadata: Metadata = pageMetadata('/projects/egre-menged')
 
 export default function EgreMengedPage() {
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] font-sans">
+      <PageJsonLd path="/projects/egre-menged" />
       {/* ── Sticky Header ── */}
             <header className="site-header">
         <div className="flex items-center gap-2.5 sm:gap-4">
@@ -67,7 +58,7 @@ export default function EgreMengedPage() {
       </header>
 
       {/* ════════════════════════════════════════════════════════════════════
-          SECTION 1 — OVERVIEW (Hero)
+          SECTION 1: OVERVIEW (Hero)
           ════════════════════════════════════════════════════════════════════ */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
         {/* Moving grid background */}
@@ -106,7 +97,7 @@ export default function EgreMengedPage() {
 
           {/* Overview paragraph */}
           <p className="text-lg text-[var(--text-secondary)] leading-relaxed max-w-3xl">
-            Egre Menged connects people who need deliveries with Fayda-verified individuals already traveling in the same direction. Instead of paying for a dedicated courier, senders use existing trips — making delivery more affordable and giving travelers a way to earn from journeys they are already making.
+            Egre Menged connects people who need deliveries with Fayda-verified individuals already traveling in the same direction. Instead of paying for a dedicated courier, senders use existing trips. That makes delivery more affordable and gives travelers a way to earn from journeys they are already making.
           </p>
 
           {/* Quick tags */}
@@ -128,7 +119,7 @@ export default function EgreMengedPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          SECTION 2 — THE PROBLEM
+          SECTION 2: THE PROBLEM
           ════════════════════════════════════════════════════════════════════ */}
       <section id="problem" className="py-20 md:py-28 border-t border-[var(--border-subtle)]">
         <div className="section-shell max-w-4xl">
@@ -152,7 +143,7 @@ export default function EgreMengedPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          SECTION 3 — HOW IT WORKS
+          SECTION 3: HOW IT WORKS
           ════════════════════════════════════════════════════════════════════ */}
       <section id="how-it-works" className="py-20 md:py-28 border-t border-[var(--border-subtle)] bg-[var(--surface)]">
         <div className="section-shell max-w-5xl space-y-14">
@@ -247,7 +238,7 @@ export default function EgreMengedPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          SECTION 4 — SYSTEM STRUCTURE
+          SECTION 4: SYSTEM STRUCTURE
           ════════════════════════════════════════════════════════════════════ */}
       <section id="structure" className="py-20 md:py-28 border-t border-[var(--border-subtle)]">
         <div className="section-shell max-w-5xl space-y-14">
@@ -346,7 +337,7 @@ export default function EgreMengedPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          SECTION 5 — KEY CAPABILITIES
+          SECTION 5: KEY CAPABILITIES
           ════════════════════════════════════════════════════════════════════ */}
       <section id="capabilities" className="py-20 md:py-28 border-t border-[var(--border-subtle)] bg-[var(--surface)]">
         <div className="section-shell max-w-5xl space-y-14">
@@ -394,7 +385,7 @@ export default function EgreMengedPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          SECTION 6 — IMPACT
+          SECTION 6: IMPACT
           ════════════════════════════════════════════════════════════════════ */}
       <section id="impact" className="py-20 md:py-28 border-t border-[var(--border-subtle)]">
         <div className="section-shell max-w-4xl">
@@ -404,7 +395,7 @@ export default function EgreMengedPage() {
             </div>
             <div className="md:col-span-8">
               <p className="text-xl sm:text-2xl font-medium leading-relaxed text-[var(--text-primary)]">
-                Egre Menged makes delivery more accessible by turning everyday journeys into delivery opportunities — giving travelers a way to earn and giving senders and businesses a more affordable alternative.
+                Egre Menged makes delivery more accessible by turning everyday journeys into delivery opportunities, giving travelers a way to earn and giving senders and businesses a more affordable alternative.
               </p>
             </div>
           </div>

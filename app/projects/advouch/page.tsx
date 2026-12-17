@@ -19,6 +19,7 @@ import {
   Scale,
 } from 'lucide-react'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { PageJsonLd } from '@/components/JsonLd'
 
 export default function AdVouchCaseStudyPage() {
   const modules = [
@@ -62,6 +63,7 @@ export default function AdVouchCaseStudyPage() {
 
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] font-sans">
+      <PageJsonLd path="/projects/advouch" />
       {/* ── Sticky Island Header ── */}
             <header className="site-header">
         <div className="flex items-center gap-2.5 sm:gap-4">

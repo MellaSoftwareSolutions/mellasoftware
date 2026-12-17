@@ -26,6 +26,7 @@ import {
   ArrowLeft,
   Building2,
 } from 'lucide-react'
+import { PageJsonLd } from '@/components/JsonLd'
 
 export default function LogisticsIndustryPage() {
   const [activeDropdown, setActiveDropdown] = useState<'solutions' | 'industries' | null>(null)
@@ -83,6 +84,7 @@ export default function LogisticsIndustryPage() {
 
   return (
     <main id="top" className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] transition-colors duration-300 relative selection:bg-[#2563FF] selection:text-white">
+      <PageJsonLd path="/industries/logistics" />
       {/* ── Sticky Island Header ── */}
       <header className="site-header">
         <div className="flex items-center gap-2.5 sm:gap-4">
@@ -325,7 +327,7 @@ export default function LogisticsIndustryPage() {
       )}
 
       {/* ════════════════════════════════════════════════════════════════════
-          01. HERO SECTION (White Background — Short Bold Title)
+          01. HERO SECTION (White Background: Short Bold Title)
           ════════════════════════════════════════════════════════════════════ */}
       <section className="pt-32 pb-20 md:pt-40 md:pb-28 border-b border-[var(--border-subtle)] relative overflow-hidden bg-white dark:bg-[var(--bg)] text-[var(--text-primary)]">
         <div className="section-shell relative z-10 space-y-12">
@@ -422,7 +424,7 @@ export default function LogisticsIndustryPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          03. CAPABILITIES (Light Blue Background — White Cards)
+          03. CAPABILITIES (Light Blue Background: White Cards)
           ════════════════════════════════════════════════════════════════════ */}
       <section id="capabilities" className="py-20 md:py-32 bg-[rgba(37,99,255,0.03)] border-b border-[var(--border-subtle)] relative">
         <div className="section-shell space-y-16">
@@ -748,7 +750,7 @@ export default function LogisticsIndustryPage() {
           <div className="flex items-center gap-3">
             <img src="/blue icon.svg" alt="Mella" className="w-5 h-5" />
             <span className="font-bold text-[var(--text-primary)]">Mella Software Solutions PLC</span>
-            <span>— Logistics &amp; Supply Chain Practice</span>
+            <span>Logistics &amp; Supply Chain Practice</span>
           </div>
           <div className="flex items-center gap-6">
             <Link href="/industries" className="hover:text-[var(--bright-blue)] transition-colors">All Sectors</Link>

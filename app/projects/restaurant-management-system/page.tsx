@@ -17,6 +17,7 @@ import {
   Coffee,
 } from 'lucide-react'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { PageJsonLd } from '@/components/JsonLd'
 
 export default function RestaurantManagementCaseStudyPage() {
   const modules = [
@@ -60,6 +61,7 @@ export default function RestaurantManagementCaseStudyPage() {
 
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] font-sans">
+      <PageJsonLd path="/projects/restaurant-management-system" />
       {/* ── Sticky Island Header ── */}
             <header className="site-header">
         <div className="flex items-center gap-2.5 sm:gap-4">
@@ -120,7 +122,7 @@ export default function RestaurantManagementCaseStudyPage() {
           </div>
 
           <p className="text-lg text-[var(--text-secondary)] leading-relaxed max-w-3xl">
-            A fast, resilient operations suite built for high-volume bistros, restaurants, and lounges. It coordinates waiter orders, kitchen line prep, and inventory consumption in real time — eliminating handwritten kitchen slips, order mix-ups, and ingredient shrinkage while accelerating table turnover.
+            A fast, resilient operations suite built for high-volume bistros, restaurants, and lounges. It coordinates waiter orders, kitchen line prep, and inventory consumption in real time. It eliminates handwritten kitchen slips, order mix-ups, and ingredient shrinkage while accelerating table turnover.
           </p>
 
           <div className="flex flex-wrap gap-2.5 text-xs font-mono pt-1">

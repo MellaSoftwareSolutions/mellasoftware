@@ -1,1 +1,5 @@
-export { default, metadata } from '../steel-operations-management-system/page'
+import { permanentRedirect } from 'next/navigation'
+
+export default function SteelOperationsSystemRedirect() {
+  permanentRedirect('/projects/steel-operations-management-system')
+}

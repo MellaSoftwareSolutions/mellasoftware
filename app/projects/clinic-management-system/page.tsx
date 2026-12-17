@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { CLINIC_DEMO_URL, pageMetadata } from '@/lib/seo'
+import { CLINIC_FAQS } from '@/lib/faqs'
 import Link from 'next/link'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import {
@@ -17,20 +19,9 @@ import {
   BarChart3,
   Quote,
 } from 'lucide-react'
+import { PageJsonLd } from '@/components/JsonLd'
 
-export const metadata: Metadata = {
-  title: 'Clinic Management System — Healthcare EHR Platform | Mella Software',
-  description:
-    'Helping healthcare providers manage patient records, consultation queues, pharmacy dispensing, and clinic billing in one seamless, confidential workflow.',
-  openGraph: {
-    title: 'Clinic Management System — Healthcare Platform',
-    description:
-      'Electronic Health Records, outpatient triage queues, pharmacy stock, and automated billing built for modern clinics.',
-    url: 'https://mellasoftware.org/projects/clinic-management-system',
-    siteName: 'Mella Software',
-    type: 'website',
-  },
-}
+export const metadata: Metadata = pageMetadata('/projects/clinic-management-system')
 
 export default function ClinicManagementPage() {
   const modules = [
@@ -54,8 +45,8 @@ export default function ClinicManagementPage() {
     },
     {
       num: '04',
-      title: 'Laboratory Order Management',
-      desc: 'Direct electronic lab test requisitions, specimen tracking, digital result entry, and physician approval workflow.',
+      title: 'Laboratory & Radiology Reports',
+      desc: 'Electronic lab and imaging requests, specimen tracking, digital lab and radiology result entry, and physician review.',
       icon: Activity,
     },
     {
@@ -74,6 +65,7 @@ export default function ClinicManagementPage() {
 
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] font-sans">
+      <PageJsonLd path="/projects/clinic-management-system" faqs={CLINIC_FAQS} />
       {/* ── Sticky Header ── */}
             <header className="site-header">
         <div className="flex items-center gap-2.5 sm:gap-4">
@@ -95,6 +87,7 @@ export default function ClinicManagementPage() {
           <a href="#approach" className="nav-link">Our Approach</a>
           <a href="#modules" className="nav-link">What We Built</a>
           <a href="#results" className="nav-link">Results</a>
+          <a href="#faq" className="nav-link">FAQ</a>
         </nav>
 
         <div className="flex items-center gap-3">
@@ -117,8 +110,24 @@ export default function ClinicManagementPage() {
               Clinic Management <em className="italic font-normal text-[var(--bright-blue)]">System</em>.
             </h1>
             <p className="text-lg sm:text-xl text-[var(--text-secondary)] leading-relaxed max-w-2xl">
-              Helping healthcare providers manage electronic health records, outpatient queues, pharmacy dispensing, and clinic billing in one seamless, confidential platform.
+              Clinic management software built for Ethiopian clinics: patient cards and records, consultation queues, lab and radiology reports, pharmacy stock and billing in one system. Run it in the cloud, or offline on a server inside your clinic.
             </p>
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href={CLINIC_DEMO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary btn-lg text-sm font-bold inline-flex items-center gap-2"
+              >
+                Try the live demo <ArrowUpRight className="w-4 h-4" />
+              </a>
+              <Link
+                href="/#contact"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--bright-blue)] hover:underline"
+              >
+                Ask for pricing <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -331,6 +340,32 @@ export default function ClinicManagementPage() {
         </div>
       </section>
 
+      {/* ── Clinic FAQ ── */}
+      <section id="faq" className="py-20 md:py-28 border-b border-[var(--border-subtle)] bg-[var(--surface)]">
+        <div className="section-shell max-w-4xl space-y-10">
+          <div className="space-y-3">
+            <span className="eyebrow">Common questions</span>
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-[#1237A6] dark:text-[#4D7CFF]">
+              Clinic system <em className="italic font-normal text-[var(--bright-blue)]">questions</em>.
+            </h2>
+          </div>
+          <div className="space-y-4">
+            {CLINIC_FAQS.map((faq) => (
+              <details
+                key={faq.q}
+                className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg)] p-6 open:border-[var(--border-blue)] transition-colors"
+              >
+                <summary className="cursor-pointer list-none font-bold text-base sm:text-lg text-[var(--text-primary)] flex items-center justify-between gap-4">
+                  <span>{faq.q}</span>
+                  <span className="text-[var(--bright-blue)] transition-transform group-open:rotate-45 text-xl leading-none">+</span>
+                </summary>
+                <p className="mt-4 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── CTA Banner ── */}
       <section className="py-20 bg-[#0B0F17] text-white">
         <div className="section-shell max-w-4xl text-center space-y-6">
@@ -340,10 +375,18 @@ export default function ClinicManagementPage() {
           <p className="text-base text-slate-300 max-w-xl mx-auto">
             Let&apos;s discuss how a custom clinical management system can streamline your records, triage, and pharmacy.
           </p>
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
             <Link href="/#contact" className="btn-primary btn-lg text-sm font-bold inline-flex items-center gap-2">
               Discuss your clinic&apos;s needs <ArrowUpRight className="w-4 h-4" />
             </Link>
+            <a
+              href={CLINIC_DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-white hover:underline"
+            >
+              Try the live demo <ArrowUpRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </section>

@@ -17,6 +17,7 @@ import {
   GraduationCap,
 } from 'lucide-react'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { PageJsonLd } from '@/components/JsonLd'
 
 export default function MizanNetCaseStudyPage() {
   const modules = [
@@ -60,6 +61,7 @@ export default function MizanNetCaseStudyPage() {
 
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] font-sans">
+      <PageJsonLd path="/projects/mizan-net" />
       {/* ── Sticky Island Header ── */}
             <header className="site-header">
         <div className="flex items-center gap-2.5 sm:gap-4">

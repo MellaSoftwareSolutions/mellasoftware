@@ -15,6 +15,7 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { PageJsonLd } from '@/components/JsonLd'
 
 export default function PropertyRentalManagementCaseStudyPage() {
   const modules = [
@@ -58,6 +59,7 @@ export default function PropertyRentalManagementCaseStudyPage() {
 
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] font-sans">
+      <PageJsonLd path="/projects/property-rental-management-system" />
       {/* ── Sticky Island Header ── */}
             <header className="site-header">
         <div className="flex items-center gap-2.5 sm:gap-4">

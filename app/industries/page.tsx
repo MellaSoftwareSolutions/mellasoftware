@@ -38,6 +38,30 @@ import {
   Clock,
   Compass,
 } from 'lucide-react'
+import { PageJsonLd } from '@/components/JsonLd'
+
+const industryFaqs = [
+  {
+    q: 'How does Mella ensure the software fits our specific industry rules?',
+    a: 'We never deploy one-size-fits-all software. Every deployment starts with an in-depth operational discovery where our software architects map your real workflows, compliance rules, tax standards, and hardware requirements.',
+  },
+  {
+    q: 'Can the system connect with our existing hardware like barcode scanners and weighbridges?',
+    a: 'Yes. We build custom serial, USB, and network hardware bridges that automatically stream data from industrial scales, handheld barcode scanners, POS receipt printers, and medical lab analyzers directly into the application.',
+  },
+  {
+    q: 'What happens during local internet disruptions?',
+    a: 'Our systems support offline-first local deployment architectures. Cash registers, factory floor tracking, and clinic triage continue operating smoothly without active internet, automatically synchronizing with the central server when connectivity resumes.',
+  },
+  {
+    q: 'How long does a sector-tailored system implementation take?',
+    a: 'Typical enterprise rollouts take between 4 to 12 weeks depending on complexity, data migration scope, and hardware integrations. We employ phased milestones so your critical departments begin seeing improvements early in the rollout.',
+  },
+  {
+    q: 'Do you provide on-site training and ongoing system maintenance?',
+    a: 'Yes. Our Addis Ababa engineering team provides comprehensive, role-specific staff training manuals and video walkthroughs, accompanied by SLA-backed ongoing support, regular security patches, and cloud backup management.',
+  },
+]
 
 export default function IndustriesHubPage() {
   const [activeDropdown, setActiveDropdown] = useState<'solutions' | 'industries' | null>(null)
@@ -264,6 +288,7 @@ export default function IndustriesHubPage() {
 
   return (
     <main id="top" className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] transition-colors duration-300 relative selection:bg-[#2563FF] selection:text-white">
+      <PageJsonLd path="/industries" faqs={industryFaqs} />
       {/* ── Sticky Island Header ── */}
       <header className="site-header">
         <Link href="/" className="brand-logo">
@@ -626,7 +651,7 @@ export default function IndustriesHubPage() {
       )}
 
       {/* ════════════════════════════════════════════════════════════════════
-          01. HERO SECTION (White Background — Short Bold Title)
+          01. HERO SECTION (White Background: Short Bold Title)
           ════════════════════════════════════════════════════════════════════ */}
       <section className="pt-32 pb-20 md:pt-40 md:pb-28 border-b border-[var(--border-subtle)] relative overflow-hidden bg-white dark:bg-[var(--bg)] text-[var(--text-primary)]">
         <div className="section-shell relative z-10 space-y-12">
@@ -756,7 +781,7 @@ export default function IndustriesHubPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          03. ALL 7 INDUSTRY SECTORS GALLERY (Light Blue Background — White Cards)
+          03. ALL 7 INDUSTRY SECTORS GALLERY (Light Blue Background: White Cards)
           ════════════════════════════════════════════════════════════════════ */}
       <section id="sectors" className="py-20 md:py-32 bg-[rgba(37,99,255,0.03)] border-b border-[var(--border-subtle)] relative">
         <div className="section-shell space-y-16">
@@ -1005,28 +1030,7 @@ export default function IndustriesHubPage() {
           </div>
 
           <div className="max-w-3xl space-y-4">
-            {[
-              {
-                q: 'How does Mella ensure the software fits our specific industry rules?',
-                a: 'We never deploy one-size-fits-all software. Every deployment starts with an in-depth operational discovery where our software architects map your real workflows, compliance rules, tax standards, and hardware requirements.',
-              },
-              {
-                q: 'Can the system connect with our existing hardware like barcode scanners and weighbridges?',
-                a: 'Yes. We build custom serial, USB, and network hardware bridges that automatically stream data from industrial scales, handheld barcode scanners, POS receipt printers, and medical lab analyzers directly into the application.',
-              },
-              {
-                q: 'What happens during local internet disruptions?',
-                a: 'Our systems support offline-first local deployment architectures. Cash registers, factory floor tracking, and clinic triage continue operating smoothly without active internet, automatically synchronizing with the central server when connectivity resumes.',
-              },
-              {
-                q: 'How long does a sector-tailored system implementation take?',
-                a: 'Typical enterprise rollouts take between 4 to 12 weeks depending on complexity, data migration scope, and hardware integrations. We employ phased milestones so your critical departments begin seeing improvements early in the rollout.',
-              },
-              {
-                q: 'Do you provide on-site training and ongoing system maintenance?',
-                a: 'Yes. Our Addis Ababa engineering team provides comprehensive, role-specific staff training manuals and video walkthroughs, accompanied by SLA-backed ongoing support, regular security patches, and cloud backup management.',
-              },
-            ].map((faq, idx) => (
+            {industryFaqs.map((faq, idx) => (
               <div
                 key={idx}
                 className="rounded-2xl border border-[var(--border-subtle)] bg-white dark:bg-[var(--surface)] overflow-hidden transition-colors"
@@ -1160,7 +1164,7 @@ export default function IndustriesHubPage() {
           <div className="flex items-center gap-3">
             <img src="/blue icon.svg" alt="Mella" className="w-5 h-5" />
             <span className="font-bold text-[var(--text-primary)]">Mella Software Solutions PLC</span>
-            <span>— Addis Ababa, Ethiopia</span>
+            <span>Addis Ababa, Ethiopia</span>
           </div>
           <div className="flex items-center gap-6">
             <Link href="/services" className="hover:text-[var(--bright-blue)] transition-colors">Services</Link>

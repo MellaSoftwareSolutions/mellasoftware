@@ -34,6 +34,7 @@ import {
   MapPin,
   Laptop,
 } from 'lucide-react'
+import { PageJsonLd } from '@/components/JsonLd'
 
 // Capabilities data
 const capabilities = [
@@ -358,6 +359,7 @@ export default function CustomSoftwareDevelopmentPage() {
 
   return (
     <main id="top" className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] transition-colors duration-300 relative selection:bg-[#2563FF] selection:text-white">
+      <PageJsonLd path="/services/custom-software-development" faqs={faqs} />
       {/* ════════════════════════════════════════════════════════════════════
           TOP STICKY ISLAND HEADER NAVIGATION
           ════════════════════════════════════════════════════════════════════ */}
@@ -715,7 +717,7 @@ export default function CustomSoftwareDevelopmentPage() {
       )}
 
       {/* ════════════════════════════════════════════════════════════════════
-          01. HERO SECTION (White Background — Short Bold Title)
+          01. HERO SECTION (White Background: Short Bold Title)
           ════════════════════════════════════════════════════════════════════ */}
       <section className="pt-32 pb-20 md:pt-40 md:pb-28 border-b border-[var(--border-subtle)] relative overflow-hidden bg-white dark:bg-[var(--bg)] text-[var(--text-primary)]">
         <div className="section-shell relative z-10 space-y-12">
@@ -750,7 +752,7 @@ export default function CustomSoftwareDevelopmentPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          02. THE PROBLEM (Blue Background with Pattern — 100% White Typography)
+          02. THE PROBLEM (Blue Background with Pattern: 100% White Typography)
           ════════════════════════════════════════════════════════════════════ */}
       <section className="py-20 md:py-28 relative overflow-hidden bg-[#091E68] !text-white" style={{ color: '#ffffff' }}>
         {/* Blueprint / Grid SVG Pattern */}

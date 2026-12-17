@@ -18,6 +18,7 @@ import {
   Award,
 } from 'lucide-react'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { PageJsonLd } from '@/components/JsonLd'
 
 export default function SchoolManagementCaseStudyPage() {
   const modules = [
@@ -61,6 +62,7 @@ export default function SchoolManagementCaseStudyPage() {
 
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] font-sans">
+      <PageJsonLd path="/projects/school-management-system" />
       {/* ── Sticky Island Header ── */}
             <header className="site-header">
         <div className="flex items-center gap-2.5 sm:gap-4">

@@ -99,7 +99,7 @@ export async function submitContactForm(payload: ContactPayload): Promise<Contac
   }
 
   // Fallback when neither NEXT_PUBLIC_WEB3FORMS_KEY nor NEXT_PUBLIC_FORMSPREE_ENDPOINT is configured
-  const subject = encodeURIComponent(`Project Inquiry (${sourceLabel}) — ${payload.name}`)
+  const subject = encodeURIComponent(`Project Inquiry (${sourceLabel}) | ${payload.name}`)
   const body = encodeURIComponent(
     `Name: ${payload.name}\nContact: ${payload.contact}\nPage: ${sourceLabel}\n\nMessage:\n${payload.message}`
   )

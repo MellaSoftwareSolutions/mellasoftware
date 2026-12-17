@@ -30,6 +30,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { PageJsonLd } from '@/components/JsonLd'
 
 // 5 Problem Highlights
 const problemItems = [
@@ -356,6 +357,7 @@ export default function SystemIntegrationPage() {
 
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] transition-colors duration-300 relative selection:bg-[#2563FF] selection:text-white">
+      <PageJsonLd path="/services/system-integration-automation" faqs={faqs} />
       {/* ── Sticky Island Header ── */}
       <header className="site-header">
         {/* Brand Logo */}
@@ -710,7 +712,7 @@ export default function SystemIntegrationPage() {
       )}
 
       {/* ════════════════════════════════════════════════════════════════════
-          01. HERO SECTION (White Background — Short Bold Blue Title — No Image)
+          01. HERO SECTION (White Background: Short Bold Blue Title: No Image)
           ════════════════════════════════════════════════════════════════════ */}
       <section className="pt-32 pb-20 md:pt-40 md:pb-28 border-b border-[var(--border-subtle)] relative overflow-hidden bg-white dark:bg-[var(--bg)] text-[var(--text-primary)]">
         <div className="section-shell relative z-10 space-y-10">
@@ -745,7 +747,7 @@ export default function SystemIntegrationPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          02. THE PROBLEM (Deep Blue Background with Pattern — White Cards)
+          02. THE PROBLEM (Deep Blue Background with Pattern: White Cards)
           ════════════════════════════════════════════════════════════════════ */}
       <section id="problem" className="py-20 md:py-28 relative overflow-hidden bg-[#091E68] !text-white" style={{ color: '#ffffff' }}>
         {/* Blueprint / Grid SVG Pattern */}
@@ -761,7 +763,7 @@ export default function SystemIntegrationPage() {
               Stop connecting your systems <em className="italic font-normal text-[#4D7CFF] !text-[#4D7CFF]">manually</em>.
             </h2>
             <p className="text-base sm:text-lg text-white/85 leading-relaxed font-normal">
-              Your business might use separate tools for sales, inventory, accounting, customer management, and communication. But when these tools don&apos;t communicate, your employees become the manual bridge between them — spending hours copying records, verifying entries, and reconciling discrepancies.
+              Your business might use separate tools for sales, inventory, accounting, customer management, and communication. But when these tools don&apos;t communicate, your employees become the manual bridge between them, spending hours copying records, verifying entries, and reconciling discrepancies.
             </p>
           </div>
 
@@ -800,7 +802,7 @@ export default function SystemIntegrationPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          03. OUR SOLUTION (Light Blue Background — Crisp White Cards Diagram)
+          03. OUR SOLUTION (Light Blue Background: Crisp White Cards Diagram)
           ════════════════════════════════════════════════════════════════════ */}
       <section id="solution" className="py-20 md:py-28 border-b border-[var(--border-subtle)] relative bg-[#F0F5FF] dark:bg-[rgba(37,99,255,0.06)]">
         <div className="section-shell space-y-16">
@@ -989,7 +991,7 @@ export default function SystemIntegrationPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          05. REAL BUSINESS SCENARIOS (Light Blue Background — Crisp White Cards)
+          05. REAL BUSINESS SCENARIOS (Light Blue Background: Crisp White Cards)
           ════════════════════════════════════════════════════════════════════ */}
       <section id="scenarios" className="py-20 md:py-28 border-b border-[var(--border-subtle)] relative bg-[#F0F5FF] dark:bg-[rgba(37,99,255,0.06)]">
         <div className="section-shell space-y-16">
@@ -1117,7 +1119,7 @@ export default function SystemIntegrationPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          07. OUR INTEGRATION PROCESS (Light Blue Background — Crisp White Cards)
+          07. OUR INTEGRATION PROCESS (Light Blue Background: Crisp White Cards)
           ════════════════════════════════════════════════════════════════════ */}
       <section id="process" className="py-20 md:py-28 border-b border-[var(--border-subtle)] relative bg-[#F0F5FF] dark:bg-[rgba(37,99,255,0.06)]">
         <div className="section-shell space-y-16">

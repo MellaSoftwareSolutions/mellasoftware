@@ -25,6 +25,7 @@ import {
   Cpu,
 } from 'lucide-react'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { PageJsonLd } from '@/components/JsonLd'
 
 interface ProjectItem {
   slug: string
@@ -237,6 +238,7 @@ export default function ProjectsOverviewPage() {
 
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] transition-colors duration-300 relative selection:bg-[#2563FF] selection:text-white">
+      <PageJsonLd path="/projects" />
       {/* ── Sticky Island Header ── */}
       <header className="site-header">
         {/* Brand Logo */}

@@ -29,6 +29,7 @@ import {
   Clock,
   Compass,
 } from 'lucide-react'
+import { PageJsonLd } from '@/components/JsonLd'
 
 export default function ServicesPage() {
   const [contactSubmitted, setContactSubmitted] = useState(false)
@@ -207,6 +208,7 @@ export default function ServicesPage() {
 
   return (
     <main id="top" className="relative min-h-screen bg-[var(--bg)] text-[var(--text-primary)] transition-colors duration-300 overflow-hidden font-sans">
+      <PageJsonLd path="/services" />
       {/* ── Sticky Island Header ── */}
       <header className="site-header">
         <Link href="/" className="brand-logo">
@@ -660,7 +662,7 @@ export default function ServicesPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          02. THE PROBLEM (Atmospheric Blueprint Dark Backdrop — 100% White Typography)
+          02. THE PROBLEM (Atmospheric Blueprint Dark Backdrop: 100% White Typography)
           ════════════════════════════════════════════════════════════════════ */}
       <section id="problem" className="relative py-20 md:py-28 bg-[#091E68] !text-white overflow-hidden" style={{ color: '#ffffff' }}>
         {/* Dynamic Architectural Grid & Ambient Atmosphere */}

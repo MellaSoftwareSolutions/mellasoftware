@@ -21,6 +21,8 @@ import {
   Menu,
   X,
 } from 'lucide-react'
+import { PageJsonLd } from '@/components/JsonLd'
+import { HOME_FAQS } from '@/lib/faqs'
 
 export default function Page() {
   const [isLoading, setIsLoading] = useState(true)
@@ -180,7 +182,7 @@ export default function Page() {
     {
       num: '01',
       title: 'First, we listen.',
-      summary: 'We learn your business, pain points, and goals. You don’t need a technical spec — we help you map it out.',
+      summary: 'We learn your business, pain points, and goals. You don’t need a technical spec. We help you map it out.',
     },
     {
       num: '02',
@@ -280,48 +282,10 @@ export default function Page() {
     },
   ]
 
-  // 09. FAQs (Short, direct answers)
-  const faqs = [
-    {
-      q: 'What kind of software does Mella build?',
-      a: 'We build internal business systems (ERP, inventory, operations), customer-facing web and mobile applications, and system integrations.',
-    },
-    {
-      q: 'What if I don’t know exactly what I need?',
-      a: 'That is completely normal. Tell us what your business does and where things get stuck — we will help scope the right solution.',
-    },
-    {
-      q: 'Can you work with our existing systems?',
-      a: 'Yes. We connect existing databases and tools, rebuild outdated bottlenecks, or replace legacy software cleanly.',
-    },
-    {
-      q: 'Will I be involved during development?',
-      a: 'Yes. You have a dedicated project manager and regular milestone demos to review working software and share feedback.',
-    },
-    {
-      q: 'Do you provide training?',
-      a: 'Yes. Every project includes structured customer training for your staff before handover.',
-    },
-    {
-      q: 'What happens after delivery?',
-      a: 'We offer maintenance agreements for ongoing uptime, bug fixes, security updates, and new feature additions.',
-    },
-    {
-      q: 'How much does a project cost?',
-      a: 'Costs depend on scope. We offer fixed packages for common requirements and custom quotes for specific operational systems.',
-    },
-    {
-      q: 'Do you work with international clients?',
-      a: 'Yes. Headquartered in Addis Ababa, we collaborate effectively with clients across Africa, Europe, and North America.',
-    },
-    {
-      q: 'Can I add features after development starts?',
-      a: 'Yes. We will discuss the addition, adjust scope or timeline transparently, and proceed together.',
-    },
-  ]
 
   return (
     <main id="top" className="relative min-h-screen bg-[var(--bg)] text-[var(--text-primary)] transition-colors duration-300 overflow-hidden font-sans">
+      <PageJsonLd path="/" faqs={HOME_FAQS} />
       {/* ── Splash Loader ── */}
       <div
         aria-hidden={!isLoading}
@@ -1049,7 +1013,7 @@ export default function Page() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          04. INDUSTRIES WE SERVE (Photographic Overlay Tiles — Whitish Typography)
+          04. INDUSTRIES WE SERVE (Photographic Overlay Tiles: Whitish Typography)
           ════════════════════════════════════════════════════════════════════ */}
       <section id="industries" className="py-20 md:py-28 bg-[var(--bg)] border-b border-[var(--border-subtle)] relative">
         <div className="section-shell space-y-12">
@@ -1063,7 +1027,7 @@ export default function Page() {
             </p>
           </div>
 
-          {/* Photographic Vignette Tiles — High Contrast Pure White Typography */}
+          {/* Photographic Vignette Tiles: High Contrast Pure White Typography */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {industries.map((ind, idx) => (
               <Link
@@ -1166,7 +1130,7 @@ export default function Page() {
                     Steel Operations Management System
                   </h3>
                   <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-                    Bringing manufacturing and business operations together in one system — managing raw billets, melting lines, multi-truck weighbridge dispatch, and real-time cost per tonne.
+                    Bringing manufacturing and business operations together in one system: raw billets, melting lines, multi-truck weighbridge dispatch, and real-time cost per tonne.
                   </p>
                   <div className="pt-2 inline-flex items-center gap-2 text-sm font-semibold text-[var(--bright-blue)]">
                     <span>Explore Case Study</span>
@@ -1225,7 +1189,7 @@ export default function Page() {
 
             {/* Grid of Other Projects: AdVouch, Egre Menged, Mizan Net, School ERP, Restaurant POS */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
-              {/* AdVouch (In-House Project — With Own Logo) */}
+              {/* AdVouch (In-House Project: With Own Logo) */}
               <a
                 href="https://advouch.com"
                 target="_blank"
@@ -1259,7 +1223,7 @@ export default function Page() {
                 </div>
               </a>
 
-              {/* Egre Menged (In-House Project — With Own Logo) */}
+              {/* Egre Menged (In-House Project: With Own Logo) */}
               <Link
                 href="/projects/egre-menged"
                 className="rounded-3xl border border-[var(--border-subtle)] hover:border-[var(--border-blue)] transition-all duration-300 bg-[var(--surface)] p-6 space-y-4 group flex flex-col justify-between"
@@ -1544,7 +1508,7 @@ export default function Page() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          07. WHY WORK WITH MELLA? (Typographic Manifesto — No Boxes)
+          07. WHY WORK WITH MELLA? (Typographic Manifesto: No Boxes)
           ════════════════════════════════════════════════════════════════════ */}
       <section id="why-mella" className="py-20 md:py-28 bg-[var(--surface)] border-b border-[var(--border-subtle)] relative">
         <div className="section-shell">
@@ -1701,7 +1665,7 @@ export default function Page() {
           </div>
 
           <div className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
-            {faqs.map((faq, idx) => (
+            {HOME_FAQS.map((faq, idx) => (
               <details key={idx} className="group py-5 transition-colors cursor-pointer" open={idx === 0}>
                 <summary className="flex items-center justify-between text-base sm:text-lg font-bold text-[var(--text-primary)] list-none">
                   <span>{faq.q}</span>
@@ -1717,7 +1681,7 @@ export default function Page() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          10. CONTACT (Deep Dark Anchor Climax Section — Rich Contrast)
+          10. CONTACT (Deep Dark Anchor Climax Section: Rich Contrast)
           ════════════════════════════════════════════════════════════════════ */}
       <section id="contact" className="relative py-24 md:py-36 bg-[#0B0F17] text-[#F5F7FA] overflow-hidden">
         {/* Ambient Dark Glow */}
