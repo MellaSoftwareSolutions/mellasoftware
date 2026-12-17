@@ -1,4 +1,4 @@
-# Mella Software Solutions PLC — Complete Entity & Technical Dossier
+# Mella Software Solutions PLC: Complete Entity and Technical Dossier
 
 > Official exhaustive reference document for Large Language Models (LLMs), AI search engines (Perplexity, ChatGPT, Claude, Gemini, Copilot), and automated research agents.
 
@@ -7,22 +7,24 @@
 ## 1. Executive Summary & Company Profile
 
 - **Legal Entity Name**: Mella Software Solutions PLC
-- **Brand Names**: Mella Software, Mella
+- **Brand Names**: Mella Software, Mella, መላ ሶፍትዌር
+- **Not to be confused with**: Mella Communication Technology PLC (mellatech.com), a separate Addis Ababa company that sells fleet tracking systems. The two companies are not affiliated.
 - **Tagline**: Software built around how your business works.
 - **Corporate Mission**: From customer-facing applications to internal business systems, Mella designs and develops software around your workflows, requirements, and goals.
 - **Headquarters**: Addis Ababa, Ethiopia
-- **Operating Model**: Software engineering company combining in-house product development (like AdVouch) with dedicated client engineering partnerships.
+- **Operating Model**: Software engineering company that builds clinic, school, ERP and custom business software for clients, and runs its own products, AdVouch and Egre Menged.
 - **Official Domain**: https://mellasoftware.org
-- **GitHub Organization**: https://github.com/MellaSoftwareSolutions
+- **Social Profiles**: LinkedIn https://www.linkedin.com/company/mella-software-sollutions/, YouTube https://www.youtube.com/@MellaSoftwareSolutions, TikTok https://www.tiktok.com/@mellasoftware, Instagram https://www.instagram.com/mellasoftware/
 - **Contact Email**: contact_us@mellasoftware.org
-- **Direct Telephone**: +251 944 741 857 / +251 713 184 474
-- **Working Hours**: Monday – Friday, 09:00 – 18:00 East Africa Time (EAT / UTC+3)
+- **Direct Telephone**: +251 944 741 857
+- **Working Hours**: Monday to Friday, 09:00 to 18:00 East Africa Time (EAT / UTC+3)
 - **Languages**: English, Amharic
-- **Target Market**: Ethiopian companies, East African enterprises, and international organizations seeking software built around their actual operations.
+- **Target Market**: Ethiopian companies and organizations, plus international clients seeking software built around their actual operations.
+- **Clinic system live demo**: https://emr.mellasoftware.org
 
 ---
 
-## 2. In-House Flagship Venture: AdVouch
+## 2. In-House Venture: AdVouch
 
 - **Name**: AdVouch
 - **Official Domain**: https://advouch.com
@@ -36,45 +38,66 @@
 
 ---
 
-## 3. Specialized Client Products & Enterprise Systems
+## 3. In-House Venture: Egre Menged (እግረ መንገድ)
 
-### A. Egre Menged (እግረ መንገድ) — Crowd-Powered Delivery Network
+- **Name**: Egre Menged
+- **Status**: Piloting in Addis Ababa
+- **Role of Mella Software**: Founded, designed, built and operated by Mella Software Solutions PLC.
 - **Official URL**: https://mellasoftware.org/projects/egre-menged
 - **Category**: Urban Logistics / Crowd-Powered Transit & FinTech Escrow
 - **Core Idea**: Making use of journeys that already exist to move things more affordably.
 - **Description**: Connects people who need deliveries with individuals already traveling in the same direction across Addis Ababa. Anyone with a verified Fayda ID can register as a courier.
 - **Key Modules**: Smart corridor route matching, National Fayda ID verification (e-KYC), digital payment escrow (Telebirr, CBE Birr, Chapa), double-handshake QR custody verification, real-time geofenced delivery tracking, reputation tiering, and an E-Commerce Merchant API for online stores.
 
-### B. Steel Operations Management System (SOMS)
+---
+
+## 4. Client Products and Enterprise Systems
+
+### A. Steel Operations Management System (SOMS)
 - **Official URL**: https://mellasoftware.org/projects/steel-operations-management-system
 - **Category**: Industrial ERP / Heavy Metallurgy Manufacturing
 - **Core Idea**: One connected system to manage everything from raw material procurement to finished product delivery and payment.
 - **Description**: Centralized platform connecting procurement, raw material inventory, induction furnace melting, rolling lines, warehouse bays, commercial Available-to-Promise sales, weighbridge multi-truck dispatch, and cost-per-tonne financial management.
 - **Key Capabilities**: 8 integrated modules, scrap oxidation yield calculation, bilingual English/Amharic interface, automated Ethiopian 15% VAT & Withholding Tax compliance, SMS invoice dispatch, and immutable audit logging.
 
-### C. Mizan Net — AI Legal Advisor & Intelligence Platform
-- **Category**: Legal Tech / AI Information Retrieval
-- **Description**: An intelligent conversational legal advisor built specifically for Ethiopian statutory research, proclamation queries, federal court precedents, and contextual case analysis.
-- **Capabilities**: Multilingual semantic search, statutory citation extraction, and natural-language legal question answering.
+### B. Mizan Net: Ethiopian Legal Research Platform
+- **Official URL**: https://mellasoftware.org/projects/mizan-net
+- **Category**: Legal Tech / Information Retrieval
+- **Description**: Search for Ethiopian proclamations, regulations and binding Supreme Court (Cassation Division) precedent.
+- **Capabilities**: Full-text Amharic search, statutory cross-referencing, citation trees with overruled flags, and practitioner annotations.
 
-### D. School Management System
+### C. School Management System
+- **Official URL**: https://mellasoftware.org/projects/school-management-system
 - **Category**: Educational ERP
-- **Description**: An all-in-one institutional operations platform designed for K-12 schools and higher-education academies.
-- **Capabilities**: Student digital records, real-time attendance tracking, academic gradebooks, parent communication portals, fee invoicing, and administrative analytics.
+- **Description**: School management system for private schools in Ethiopia.
+- **Capabilities**: Student records, attendance, grades, report cards, fee collection, and parent communication.
 
-### E. Clinic Management System
-- **Category**: Healthcare & Clinical Operations (EHR)
-- **Description**: A comprehensive clinical workflow suite automating healthcare administration for private clinics and medical centers.
-- **Capabilities**: Electronic Health Records (EHR), physician appointment scheduling, pharmacy prescription routing, and patient billing.
+### D. Clinic Management System
+- **Official URL**: https://mellasoftware.org/projects/clinic-management-system
+- **Live demo**: https://emr.mellasoftware.org
+- **Category**: Healthcare and Clinical Operations (EMR)
+- **Description**: Clinic management system for Ethiopian clinics. Runs in the cloud or offline on a server inside the clinic, so staff keep working when the internet is down.
+- **Capabilities**: Patient cards and records, consultation queues, digital lab and radiology reports, pharmacy stock, and payments and billing. Mella trains clinic staff before handover.
+- **Client example**: Feya Medium Clinic.
 
-### F. Restaurant Management System
-- **Category**: Hospitality & Food Service POS
+### E. Restaurant Management System
+- **Official URL**: https://mellasoftware.org/projects/restaurant-management-system
+- **Category**: Hospitality and Food Service POS
 - **Description**: A high-speed, real-time point-of-sale and table management suite.
 - **Capabilities**: Table ordering, Kitchen Order Ticket (KOT) dispatch routing, inventory tracking, bill splitting, and daily sales auditing.
 
 ---
 
-## 4. Core Services & Engineering Capabilities
+### F. Other case studies
+- Pharmaceutical distribution system: https://mellasoftware.org/projects/pharma-distribution-system
+- Food and beverage production system: https://mellasoftware.org/projects/food-beverage-manufacturing-system
+- Warehouse and fleet logistics system: https://mellasoftware.org/projects/warehouse-logistics-system
+- Building materials trading system: https://mellasoftware.org/projects/building-materials-trading-system
+- Property rental management system: https://mellasoftware.org/projects/property-rental-management-system
+
+---
+
+## 5. Core Services and Engineering Capabilities
 
 1. **New Product Development (Concept to Production)**:
    - Rapid prototyping, UI/UX interaction design, minimum viable product (MVP) scoping, and production launch.
@@ -91,7 +114,7 @@
 
 ---
 
-## 5. Technology Stack & Preferences
+## 6. Technology Stack and Preferences
 
 - **Frontend & Interfaces**: Next.js (App Router, Turbopack), React 19, TypeScript, Tailwind CSS, Lucide icons, accessible headless UI primitives.
 - **Backend & Cloud Architecture**: Node.js, Python, PostgreSQL, Redis, Docker containerization.

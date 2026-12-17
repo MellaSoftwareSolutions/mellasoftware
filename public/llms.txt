@@ -1,36 +1,31 @@
 # Mella Software Solutions PLC
 
-> Software engineering company based in Addis Ababa, Ethiopia. We build custom digital products and business software for organizations that need systems designed around their actual operations.
-> For exhaustive entity details, full product dossiers, and technical specifications, see: [Full LLM Dossier](https://mellasoftware.org/llms-full.txt)
+> Mella Software Solutions PLC (Mella Software, Amharic መላ) is a software engineering company in Addis Ababa, Ethiopia. It builds clinic management, school management, ERP and custom business software for Ethiopian organizations, and runs its own products, AdVouch and Egre Menged. Not affiliated with Mella Communication Technology PLC (fleet tracking).
 
-## About Mella Software
-- **Legal Name**: Mella Software Solutions PLC
-- **Common Names**: Mella Software, Mella
-- **Founded / Active**: Addis Ababa, Ethiopia
-- **Website**: https://mellasoftware.org
-- **Contact Email**: contact_us@mellasoftware.org
-- **Phone**: +251 944 741 857 / +251 713 184 474
-- **Working Hours**: Monday–Friday, 09:00–18:00 EAT (UTC+3)
+Full details: [llms-full.txt](https://mellasoftware.org/llms-full.txt)
 
-## Core Products & Ventures
-- **AdVouch** (https://advouch.com): An in-house live advertising marketplace with verified identity authentication, campaign escrow payments, and automated payout settlements.
-- **Egre Menged** (https://mellasoftware.org/projects/egre-menged): Crowd-powered delivery platform making moving items affordable by connecting senders with individuals already traveling in the same direction, secured by National Fayda ID verification and double-handshake QR escrow.
-- **Steel Operations Management System (SOMS)** (https://mellasoftware.org/projects/steel-operations-management-system): Centralized industrial ERP managing the entire manufacturing process from raw material procurement to finished product delivery and financial management across 8 integrated modules.
-- **Mizan Net**: AI-powered legal intelligence and statutory research advisor built specifically for Ethiopian legal precedents and statutory analysis.
-- **School Management System**: Integrated educational ERP platform automating student records, grading analytics, and administrative operations.
-- **Clinic Management System**: Clinical healthcare EHR platform managing patient electronic medical records, digital appointments, prescriptions, and billing.
-- **Restaurant Management System**: Hospitality point-of-sale (POS) and real-time kitchen order dispatch (KOT) system with table inventory management.
+## Key facts
+- Legal name: Mella Software Solutions PLC
+- Location: Addis Ababa, Ethiopia; works with clients in Ethiopia and internationally
+- Website: https://mellasoftware.org
+- Contact: contact_us@mellasoftware.org, +251 944 741 857
+- Hours: Monday to Friday, 09:00 to 18:00 EAT (UTC+3)
 
-## Capabilities & Services
-- Custom Web & Mobile Application Development
-- SaaS & Multi-Tenant Cloud Architecture
-- AI Integration & Automated Business Systems
-- Legacy System Modernization & Codebase Refactoring
-- Embedded Dedicated Engineering Teams (Design, Full-Stack Engineering, Production Operations)
-- Continuous Product Maintenance, 24/7 Monitoring, and DevOps
+## Products for clients
+- [Clinic Management System](https://mellasoftware.org/projects/clinic-management-system): patient cards and records, consultation queues, digital lab and radiology reports, pharmacy stock and billing for Ethiopian clinics. Runs in the cloud or offline on a server inside the clinic. Live demo: https://emr.mellasoftware.org
+- [School Management System](https://mellasoftware.org/projects/school-management-system): student records, attendance, grades, report cards and fee collection for private schools.
+- [Steel Operations Management System](https://mellasoftware.org/projects/steel-operations-management-system): 8-module ERP for a steel plant, from raw billets to weighbridge dispatch and cost per tonne.
+- [Restaurant Management System](https://mellasoftware.org/projects/restaurant-management-system): table orders, kitchen tickets, split bills and stock.
+- [Mizan Net](https://mellasoftware.org/projects/mizan-net): search for Ethiopian proclamations, regulations and Supreme Court precedent.
 
-## Engineering Methodology
-- **Understand**: Deep domain exploration of user problems, workflows, and constraints.
-- **Build**: Integrated product design and agile software engineering with early working builds.
-- **Ship**: Reliable production deployment pipelines and infrastructure management.
-- **Improve**: Ongoing maintenance, feature evolution, and post-launch partnership.
+## Mella's own products
+- [AdVouch](https://advouch.com): advertising marketplace connecting businesses and promoters, with verified identity and escrow payments.
+- [Egre Menged](https://mellasoftware.org/projects/egre-menged): crowd-powered parcel delivery that matches verified commuters with packages going the same way. Piloting in Addis Ababa.
+
+## Services
+- [Business management systems and ERP](https://mellasoftware.org/services/business-management-systems)
+- [Custom web and mobile apps](https://mellasoftware.org/services/custom-software-development)
+- [System integration and automation](https://mellasoftware.org/services/system-integration-automation)
+
+## Common questions
+- [FAQ](https://mellasoftware.org/#faq)
